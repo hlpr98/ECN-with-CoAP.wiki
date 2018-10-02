@@ -5,8 +5,7 @@ CoAP (Constrained Application Protocol) is usually used for communication in IoT
 
 <a href = "https://en.wikipedia.org/wiki/Explicit_Congestion_Notification">Explicit Congestion Notification (ECN)</a> is an extension to the Internet Protocol and to the Transmission Control Protocol. 
 
-This project aims to use principles of ECN along with CoAP by manipulating UDP. If possible, we plan to replace  
-Theoretical RTT calculations by using notifications of ECN.
+This project aims to use principles of ECN along with CoAP by manipulating UDP. If possible, we plan to replace Theoretical RTT calculations by using notifications of ECN.
 
 <h3>Week 1:</h3>
 
