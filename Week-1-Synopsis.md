@@ -212,3 +212,5 @@ Signalling messages share a common structure with the existing CoAP messages. Th
       CoAP Signaling Codes
 
 ```
+
+_TODO:_ Learn about TLS Binding for CoAP over TCP. TLS usage guidlines are as same as that meationed in [RFC 7925].
