@@ -1,5 +1,7 @@
 Here we summarise the papers we have listed to be read as a part of the Week 1 checklist.
 ## CoAP
+
+### Introduction
 The Constrained Application Protocol (CoAP) is a specialized web   transfer protocol for use with constrained nodes and constrained   (e.g., low-power, lossy) networks. One of the main design goals of CoAP was to keep message overhead small thus limiting the need for message fragmentation. CoAP which easily translates to HTTP for integration with the existing Web while meeting specialized requirements such as multicast support, very low overhead, and simplicity for constrained environments and M2M applications.
 
 Some of the key features of CoAP include:
@@ -11,15 +13,17 @@ Some of the key features of CoAP include:
 - A stateless HTTP mapping.
 - Can provide security when used with Datagram Transport Layer Security(DTLS).
 
-A CoAP request is equivalent to that of HTTP and is sent by a client to   request an action (using a Method Code) on a resource (identified by a URI) on a server. CoAP defines four types of messages: <b>Confirmable, Non-confirmable, Acknowledgement, Reset</b>.
+### Requests
+A CoAP request is equivalent to that of HTTP and is sent by a client to request an action (using a Method Code) on a resource (identified by a URI) on a server. CoAP defines four types of messages: <b>Confirmable, Non-confirmable, Acknowledgement, Reset</b>.
 
-Reliability is provided by marking a message as <b>Confirmable (CON)</b>. A   Confirmable message is re-transmitted using a default timeout and   exponential back-off between re-transmissions, until the recipient sends an Acknowledgement message (ACK) with the same Message ID. When a recipient is not at all able to process a Conformable message, it   replies with a Reset message (RST).
+Reliability is provided by marking a message as <b>Confirmable (CON)</b>. A Confirmable message is re-transmitted using a default timeout and   exponential back-off between re-transmissions, until the recipient sends an Acknowledgement message (ACK) with the same Message ID. When a recipient is not at all able to process a Conformable message, it   replies with a Reset message (RST).
 
+### CoAP Message format
 A message that does not require reliable transmission can be sent as a <b>Non-confirmable message (NON)</b>.When a recipient is not able to process a Non-confirmable message, it may reply with a Reset message (RST).
 CoAP also supports Piggybacking. Whenever the response is available immediately, it is sent along with the ACK. Otherwise the repose is sent separately. IT is important to note that, a NON request is always responded with a NON response.
 CoAP makes use of <b>GET, PUT, POST, and DELETE</b> methods in a similar   manner to HTTP.
 
-The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is followed by a variable-length Token value, which can be between 0 and 8 bytes long. Following the Token value comes a sequence of zero or more CoAP Options in Type-Length-Value (TLV) format, optionally followed by a payload that takes up the rest of the datagram.
+The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is followed by a variable-length Token value, which can be between 0 and 8 bytes long. Following the Token value comes a sequence of zero or more CoAP Options in Type-Length-Value (TLV) format, optionally followed by a payload that takes up the rest of the datagram. A CoaP message looks like:
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -35,8 +39,9 @@ The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is 
 ```
 Here the 8 bit <b>code</b> talks about the class of message. A message could be either of of the classes,  <b>request (0), a success response (2), a client error response (4), or a server error response (5)</b>. Code <b>0.00 indicates an Empty message</b>.
 
-Message ID is 16 bit field used to identify the message and hence provide reliability and duplicate detection.
+<b>Message ID</b> is 16 bit field used to identify the message and hence provide reliability and duplicate detection.
 
+### Reliability
 CoAP messages are exchanged asynchronously between CoAP endpoints. CoAP messages may arrive out of order, appear duplicated, or go missing without notice. It has the following features to ensure reliability:
 - Simple stop-and-wait re-transmission reliability with exponential back-off for Confirmable messages.
 - Duplicate detection for both Confirmable and Non-confirmable messages.
@@ -49,6 +54,7 @@ An Acknowledgement or Reset message is related to a Confirmable message or Non-c
 
 CoAP also mandates that, the recipient <i>should acknowledge each duplicate copy</i> of a Confirmable message using the same Acknowledgement or Reset message but <i>should process any request or response in the message only once</i>.
 
+### Congestion Control
 CoAP provides a basic <b>Congestion Control</b> mechanism by using <i>Exponential Back-off time</i> for re-transmissions. In order not to cause congestion, clients (including proxies) must strictly limit the number of simultaneous outstanding interactions that they maintain to a given server (including proxies) to NSTART. An outstanding interaction is either a CON for which an ACK has not yet been received but is still expected (message layer) or a request for which neither a response nor an Acknowledgment message has yet been received but is still expected.  After EXCHANGE_LIFETIME, a client stops expecting a response to a Confirmable request for which no acknowledgment message was received. <i>CoAP places the onus of congestion control mostly on the clients<i>.
 
 The advantages of the CoAP over MQTT have been well explained [here](https://www.quora.com/What-are-the-pros-and-cons-of-MQTT-versus-CoAP-as-IoT-protocols-for-resource-constrained-devices).
