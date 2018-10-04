@@ -62,7 +62,8 @@ The advantages of the CoAP over MQTT have been well explained [here](https://www
 
 Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Resources/CoAP_RFC7252_ANOTATED.pdf).
 
-Notes on CoCoA: (Source - https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7509394)
+### CoCoA: 
+(Source - https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7509394)
 - The traffic patterns for IoT networks is different from that of conventional networks, because:
     - Every IoT device sends a small amount of data periodically to notify the server. Congestion could be caused due to large number of sensors.
     - All the sensors could be triggered to send notifications simultaneously due to the occurence of a special event.
