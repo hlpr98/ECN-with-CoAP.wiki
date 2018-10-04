@@ -65,10 +65,10 @@ Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN
 ### CoCoA: 
 (Source - https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7509394)
 - The traffic patterns for IoT networks is different from that of conventional networks, because:
-    - Every IoT device sends a small amount of data periodically to notify the server. Congestion could be caused due to large number of sensors.
-    - All the sensors could be triggered to send notifications simultaneously due to the occurence of a special event.
+    - Every IoT device sends a small amount of data periodically to notify the server. Congestion could be caused due to a large number of sensors.
+    - All the sensors could be triggered to send notifications simultaneously due to the occurrence of a special event.
 
-- **Why not default CoAP Congestion**: CoAP's default Congestion Control is not suitable for the dynamic networks like IoT. CoCoA uses the Network Status info which is already available to CoAP and provides better RTO(Retransmission Timeout) estimations. Every CON is retransmitted 4 times before declared as a failed transmission. Intially, a random value in [2, 3] is chosen. Then, Binary Exponential Backoff(BEB) is applied. Some reasons why this idea is not suitable for IoT networks:
+- **Why not default CoAP Congestion**: CoAP's default Congestion Control is not suitable for the dynamic networks like IoT. CoCoA uses the Network Status info which is already available to CoAP and provides better RTO(Retransmission Timeout) estimations. Every CON is retransmitted 4 times before declared as a failed transmission. Initially, a random value in [2, 3] is chosen. Then, Binary Exponential Backoff(BEB) is applied. Some reasons why this idea is not suitable for IoT networks:
     - The RTO is not based on any estimate of RTT(Round Trip Time). So, if RTO < RTT, then spurious retransmissions are possible.
     - CoAP is used in lossy networks(Bit Error Rate is high). So, very low values of RTO will lead to a lot of idle time.
 
@@ -78,10 +78,10 @@ Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN
 
 
 - **Adaptive RTO:** Uses exponentially weighted moving average(EWMA) of RTTs. In conventional networks, packet losses are only attributed due to network congestion, but in IoT networks packet losses also happen due to high BER.
-    - **Strong RTT**: RTT for a message that recieved an ACK before the sender went for retransmissions.
+    - **Strong RTT**: RTT for a message that received an ACK before the sender went for retransmissions.
     - **Weak RTT**: Messages that required atmost *two* retransmissions. These are necessary because there are a lot of packet losses.
 
-Strong and Weak RTO are defined in a corresponding manner. They have a distinct set of constants used in EWMA. Reference for EWMA - RFC 6298
+Strong and Weak RTO is defined in a corresponding manner. They have a distinct set of constants used in EWMA. Reference for EWMA - RFC 6298
 
 
 The tunable constants in the Weak RTO calculation are chosen such that a new weak-RTO value will not influence the Overall-Weak-RTO by a large margin. This is inorder to avoid over-estimation of the RTO due to a few extreme datapoints.  
@@ -89,8 +89,8 @@ The tunable constants in the Weak RTO calculation are chosen such that a new wea
 Weak RTO contributes 25% to the overall RTO. The information provided by Strong RTO is more reliable than weak RTO. Initial values of RTO is chosen within the interval of [RTO<sub>Overall</sub>, 1.5 * RTO<sub>Overall</sub>].
 
 **Variable Backoff Factor (VBF):**
-What's the issue with having a one factor of multiplication??
-    - If the initial value of RTO is small, then the exponentiation does not provide enough time for the network to recuperate. Instead, the network will be flooded with packets due to small values of RTO, and causes spurious retransmissions.
+What's the issue with having one factor of multiplication??
+    - If the initial value of RTO is small, then the exponentiation does not provide enough time for the network to recuperate. Instead, the network will be flooded with packets due to the small values of RTO and causes spurious retransmissions.
     - If the initial value of RTO is large, then multiplying it by a large number causes a lot of idle time and wastage of network resources.
 
 These values were obtained empirically.
@@ -109,7 +109,7 @@ RTO values become stale, if not calculated for a long time. This is because netw
 - **Memory Footprint**: CoCoA needs an order of magnitude higher memory per CoAP client. But this increase is much less than the memory used by components of CoAP like Datagram Transport Layer Security(DTLS).
 
 
-**tl, dr;** In  comparison  to  default  CoAP,  CoCoA  increases  throughput  and  reduces  the  time it takes  for  a  network  to  process  traffic  bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
+**tl, dr;** In comparison to  default  CoAP, CoCoA increases throughput and reduces the time it takes for a network to process traffic bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
 
 #### Doubts:
 1. In the base-CoAP congestion control, pipelined messages can never be sent, because the max number of outstanding interactions is restricted to 1. Is this modified in CoCoA ?? Are pipelined exchanges important for IoT networks for improving throughput??
@@ -213,4 +213,4 @@ Signalling messages share a common structure with the existing CoAP messages. Th
 
 ```
 
-_TODO:_ Learn about TLS Binding for CoAP over TCP. TLS usage guidlines are as same as that meationed in [RFC 7925].
+_TODO:_ Learn about TLS Binding for CoAP over TCP. TLS usage guidelines are as same as that mentioned in [RFC 7925].
