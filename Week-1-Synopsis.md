@@ -124,3 +124,25 @@ CoAP Client       CoAP Server                            CoAP Client        CoAP
        CoAP over UDP                                            CoAP over reliable
                                                                     transports
 ```
+
+### Message Format
+The format of the message in CoAP over TCP is similar to the format specified for CoAP over UDP. The differences are:
+* The **Type** and the **Message ID** fields are removed from the CoAP message header.
+* The **Version** field is removed as well. Currently, CoAP is defined with version number 1 [[RFC 7252](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Resources/CoAP_RFC7252_ANOTATED.pdf)] and there is no known reason to introduce other version numbers.
+* Since TCP is stream-oriented, we need to have a form of message delimitation. The **Length** field with variable size is introduced for this purpose.
+
+The message field, after the suggested modifications, looks like this:
+```
+  0                   1                   2                   3
+  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+ |  Len  |  TKL  | Extended Length (if any, as chosen by Len) ...
+ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+ |      Code     | Token (if any, TKL bytes) ...
+ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+ | Options (if any) ...
+ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+ |1 1 1 1 1 1 1 1| Payload (if any) ...
+ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+```
