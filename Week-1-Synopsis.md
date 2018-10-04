@@ -168,6 +168,8 @@ The message field, after the suggested modifications, looks like this:
  |1 1 1 1 1 1 1 1| Payload (if any) ...
  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
+              Message field for CoAP over TCP
+
 ```
 **Len** is a 4-bit unsigned integer. A value between 0 to 12 indicates the length of the message in bytes (starting from the Options field) while the last 3 values are reserved for special constructs. The encoding of the Len field is present as Length Options field in the CoAP Options.
 
@@ -180,11 +182,33 @@ Third basic kind of messages, signal messages, are introduced only for CoAP over
 Signalling messages share a common structure with the existing CoAP messages. There are a code, a Token, options, and an optional payload.
 
 * **Signaling Codes and Options**: A code in the 7.00-7.31 range indicates a Signaling message. Option Numbers for Signaling messages are specific to the message code.
-* **Capabilities and Settings Messages (CSMs)**: One CSM MUST be sent by each endpoint at the start of the Transport Connection (indicated by the code 7.01). They are used for two purposes:
+* **Capabilities and Settings Messages (CSMs)**: One CSM MUST be sent by each endpoint at the start of the Transport Connection. They are used for two purposes:
   * Each capability option indicates one capability of the sender to the recipient.
   * Each setting option indicates a setting that will be applied by the sender.
 
   Common CSM options are:
     * *Max-Message-Size Capability Option*: Used by the sender to indicate the maximum size of a message in bytes that it can receive
     * *Block-Wise-Transfer Capability Option*: Used by the sender to indicate that it supports the block-wise transfer protocol [RFC7959].
-* **Ping and Pong Messages**: Generally used as a keepalive function. Upon receipt of a Ping message, the receiver MUST return a Pong message with an identical Token in response as soon as possible. 
+* **Ping and Pong Messages**: Generally used as a keepalive function. Upon receipt of a Ping message, the receiver MUST return a Pong message with an identical Token in response as soon as possible.
+  * _Custody Option_: When responding to a Ping message, the receiver can include the Custody Option in the Pong message which indicates that the application has processed all the request/response messages received prior to the Ping message
+* **Release Message**: A Release message indicates that the sender does not want to continue maintaining the Transport Connection and opts for an orderly shutdown, but wants to leave it to the peer to actually start closing the connection. The peer responding to the Release message should delay the closing of the connection until it has responded to all requests received by it before the Release message.
+* **Abort Message**: An Abort message indicates that the sender is unable to continue maintaining the Transport Connection and cannot even wait for an orderly release. The sender shuts down the connection immediately after the Abort message. Abort messages can indicate one or more reasons using the CoAP Options.
+
+**Implementation**: In the TKL field, if the value is of the form 0xe(y) (where y is in range 1 to 5) it is a Signaling message of the code 7.0(y). 
+```
+ +------+---------+-----------+
+ | Code |   Name  | Reference |
+ +------+---------+-----------+
+ | 7.01 |   CSM   |  RFC 8323 |
+ |      |         |           |
+ | 7.02 |   Ping  |  RFC 8323 |
+ |      |         |           |
+ | 7.03 |   Pong  |  RFC 8323 |
+ |      |         |           |
+ | 7.04 | Release |  RFC 8323 |
+ |      |         |           |
+ | 7.05 |  Abort  |  RFC 8323 |
+ +------+---------+-----------+
+      CoAP Signaling Codes
+
+```
