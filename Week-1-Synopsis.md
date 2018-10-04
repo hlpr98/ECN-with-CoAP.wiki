@@ -18,12 +18,13 @@ A CoAP request is equivalent to that of HTTP and is sent by a client to request 
 
 Reliability is provided by marking a message as <b>Confirmable (CON)</b>. A Confirmable message is re-transmitted using a default timeout and   exponential back-off between re-transmissions, until the recipient sends an Acknowledgement message (ACK) with the same Message ID. When a recipient is not at all able to process a Conformable message, it   replies with a Reset message (RST).
 
-### CoAP Message format
 A message that does not require reliable transmission can be sent as a <b>Non-confirmable message (NON)</b>.When a recipient is not able to process a Non-confirmable message, it may reply with a Reset message (RST).
-CoAP also supports Piggybacking. Whenever the response is available immediately, it is sent along with the ACK. Otherwise the repose is sent separately. IT is important to note that, a NON request is always responded with a NON response.
-CoAP makes use of <b>GET, PUT, POST, and DELETE</b> methods in a similar   manner to HTTP.
+CoAP also supports Piggybacking. Whenever the response is available immediately, it is sent along with the ACK. Otherwise the response is sent separately. It is important to note that, a NON request is always responded with a NON response.
 
-The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is followed by a variable-length Token value, which can be between 0 and 8 bytes long. Following the Token value comes a sequence of zero or more CoAP Options in Type-Length-Value (TLV) format, optionally followed by a payload that takes up the rest of the datagram. A CoaP message looks like:
+CoAP makes use of <b>GET, PUT, POST, and DELETE</b> methods in a similar manner to HTTP.
+
+### CoAP Message format
+The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is followed by a variable-length Token value, which can be between 0 and 8 bytes long. Following the Token value comes a sequence of zero or more CoAP Options in Type-Length-Value (TLV) format, optionally followed by a payload that takes up the rest of the datagram. A CoAP message looks like:
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
