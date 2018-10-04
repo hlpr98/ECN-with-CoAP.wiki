@@ -62,6 +62,35 @@ The advantages of the CoAP over MQTT have been well explained [here](https://www
 
 Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Resources/CoAP_RFC7252_ANOTATED.pdf).
 
+Notes on CoCoA: (Source - https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7509394)
+- The traffic patterns for IoT networks is different from that of conventional networks, because:
+    - Every IoT device sends a small amount of data periodically to notify the server. Congestion could be caused due to large number of sensors.
+    - All the sensors could be triggered to send notifications simultaneously due to the occurence of a special event.
+
+- Why not default CoAP Congestion: CoAP's default Congestion Control is not suitable for the dynamic networks like IoT. CoCoA uses the Network Status info which is already available to CoAP and provides better RTO(Retransmission Timeout) estimations. Every CON is retransmitted 4 times before declared as a failed transmission. Intially, a random value in [2, 3] is chosen. Then, Binary Exponential Backoff(BEB) is applied. Some reasons why this idea is not suitable for IoT networks:
+    - The RTO is not based on any estimate of RTT(Round Trip Time). So, if RTO < RTT, then spurious retransmissions are possible.
+    - CoAP is used in lossy networks(Bit Error Rate is high). So, very low values of RTO will lead to a lot of idle time.
+
+
+- Performance(CoCoA) >= Performance(Base CoAP), for all traffic scenarios
+- CoCoA comprises of - Adaptive RTO, RTO Aging, variable backoff factor (VBF)
+
+- Memory Footprint: CoCoA needs an order of magnitude higher memory per CoAP client. But this increase is much less than the memory used by components of CoAP like Datagram Transport Layer Security(DTLS).
+
+
+- tl, dr; In  comparison  to  default  CoAP,  CoCoA  increases  throughput  and  reduces  the  time it takes  for  a  network  to  process  traffic  bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
+
+#### Doubts:
+1. In the base-CoAP congestion control, pipelined messages can never be sent, because the max number of outstanding interactions is restricted to 1. Is this modified in CoCoA ?? Are pipelined exchanges important for IoT networks for improving throughput??
+
+TODO:
+Detailed description of the three mathematical components of CoCoA.
+
+
+
+
+
+
 ## CoAP over TCP (RFC 8323).
 CoAP (Constrained Application Protocol) is originally designed to be used over UDP. This document discusses the changes required to use CoAP over TCP.
 
