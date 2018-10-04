@@ -108,21 +108,21 @@ The request/response model interaction model of CoAP over TCP is the same as CoA
 
 CoAP over TCP modifies the framing mechanism to now utilise the byte stream provided by the TCP/TLS, which was previously on datagram transports provided by the UDP/DTLS. Also, since TCP is a reliable protocol, _CoAP no longer has to support Acknowledgement messages or to detect duplicate messages._
 ```
-CoAP Client       CoAP Server                            CoAP Client        CoAP Server
-|                           |                            |                            |
-|       CON [0xbc90]        |                            |     (-------) [------]     |
-|     GET /temperature      |                            |      GET /temperature      |
-|       (Token 0x71)        |                            |        (Token 0x71)        |
-+-------------------------->|                            +--------------------------->|
-|                           |                            |                            |
-|       ACK [0xbc90]        |                            |     (-------) [------]     |
-|       2.05 Content        |                            |         2.05 Content       |
-|       (Token 0x71)        |                            |         (Token 0x71)       |
-|         "22.5 C"          |                            |           "22.5 C"         |
-|<--------------------------+                            |<---------------------------+
-|                           |                            |                            |
-       CoAP over UDP                                            CoAP over reliable
-                                                                    transports
+CoAP Client       CoAP Server                        CoAP Client        CoAP Server
+|                           |                        |                            |
+|       CON [0xbc90]        |                        |     (-------) [------]     |
+|     GET /temperature      |                        |      GET /temperature      |
+|       (Token 0x71)        |                        |        (Token 0x71)        |
++-------------------------->|                        +--------------------------->|
+|                           |                        |                            |
+|       ACK [0xbc90]        |                        |     (-------) [------]     |
+|       2.05 Content        |                        |         2.05 Content       |
+|       (Token 0x71)        |                        |         (Token 0x71)       |
+|         "22.5 C"          |                        |           "22.5 C"         |
+|<--------------------------+                        |<---------------------------+
+|                           |                        |                            |
+       CoAP over UDP                                        CoAP over reliable
+                                                                transports
 ```
 
 ### Message Format
