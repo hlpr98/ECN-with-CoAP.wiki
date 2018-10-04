@@ -169,3 +169,22 @@ The message field, after the suggested modifications, looks like this:
  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 ```
+**Len** is a 4-bit unsigned integer. A value between 0 to 12 indicates the length of the message in bytes (starting from the Options field) while the last 3 values are reserved for special constructs. The encoding of the Len field is present as Length Options field in the CoAP Options.
+
+### Signaling
+Third basic kind of messages, signal messages, are introduced only for CoAP over reliable protocols. This is for the peers to:
+* Learn related characteristics, such as maximum message size for the connection.
+* Shut down the connection in an orderly fashion.
+* Provide diagnostic information when terminating a connection in response to a serious error condition.
+
+Signalling messages share a common structure with the existing CoAP messages. There are a code, a Token, options, and an optional payload.
+
+* **Signaling Codes and Options**: A code in the 7.00-7.31 range indicates a Signaling message. Option Numbers for Signaling messages are specific to the message code.
+* **Capabilities and Settings Messages (CSMs)**: One CSM MUST be sent by each endpoint at the start of the Transport Connection (indicated by the code 7.01). They are used for two purposes:
+  * Each capability option indicates one capability of the sender to the recipient.
+  * Each setting option indicates a setting that will be applied by the sender.
+
+  Common CSM options are:
+    * *Max-Message-Size Capability Option*: Used by the sender to indicate the maximum size of a message in bytes that it can receive
+    * *Block-Wise-Transfer Capability Option*: Used by the sender to indicate that it supports the block-wise transfer protocol [RFC7959].
+* **Ping and Pong Messages**: Generally used as a keepalive function. Upon receipt of a Ping message, the receiver MUST return a Pong message with an identical Token in response as soon as possible. 
