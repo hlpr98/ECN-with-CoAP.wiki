@@ -84,20 +84,35 @@ Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN
 Strong and Weak RTO are defined in a corresponding manner. They have a distinct set of constants used in EWMA. Reference for EWMA - RFC 6298
 
 
+The tunable constants in the Weak RTO calculation are chosen such that a new weak-RTO value will not influence the Overall-Weak-RTO by a large margin. This is inorder to avoid over-estimation of the RTO due to a few extreme datapoints.  
+
+Weak RTO contributes 25% to the overall RTO. The information provided by Strong RTO is more reliable than weak RTO. Initial values of RTO is chosen within the interval of [RTO<sub>Overall</sub>, 1.5 * RTO<sub>Overall</sub>].
+
+**Variable Backoff Factor (VBF):**
+What's the issue with having a one factor of multiplication??
+    - If the initial value of RTO is small, then the exponentiation does not provide enough time for the network to recuperate. Instead, the network will be flooded with packets due to small values of RTO, and causes spurious retransmissions.
+    - If the initial value of RTO is large, then multiplying it by a large number causes a lot of idle time and wastage of network resources.
+
+These values were obtained empirically.
+
+Initial RTO < 1 ===========> VBF = 3 <br>
+Initial RTO > 3 ===========> VBF = 1.5 <br>
+1 < Initial RTO < 3 =======> VBF = 2 <br>
+
+**RTO Aging:**
+RTO values become stale, if not calculated for a long time. This is because network conditions change very rapidly. If RTO is very small( < 1 sec) or large ( > 3 sec), and if not new RTT measurements have been made for 16(for a small RTT) or 4(for a large RTT) times the current RTT respectively, then the RTT is reset to the initial default value.
+
+- **CoCoA restricts 1 NON message for every RTO**. But the base CoAP doesn't place any limit on the number of NON messages. More on this issue - A. Betzler, C. Gomez, and I. Demirkol, “Evaluation of Advanced Congestion Control Mechanisms for Unreliable CoAP Communications,” Proc. 12th ACM Symp. Performance Evaluation of Wireless Ad Hoc, Sensor, & Ubiquitous Networks, Cancun, Mexico, Nov. 2–6, 2015, pp. 63–70. 
+
+
+
 - **Memory Footprint**: CoCoA needs an order of magnitude higher memory per CoAP client. But this increase is much less than the memory used by components of CoAP like Datagram Transport Layer Security(DTLS).
 
 
-- tl, dr; In  comparison  to  default  CoAP,  CoCoA  increases  throughput  and  reduces  the  time it takes  for  a  network  to  process  traffic  bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
+**tl, dr;** In  comparison  to  default  CoAP,  CoCoA  increases  throughput  and  reduces  the  time it takes  for  a  network  to  process  traffic  bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
 
 #### Doubts:
 1. In the base-CoAP congestion control, pipelined messages can never be sent, because the max number of outstanding interactions is restricted to 1. Is this modified in CoCoA ?? Are pipelined exchanges important for IoT networks for improving throughput??
-
-TODO:
-Detailed description of the three mathematical components of CoCoA.
-
-
-
-
 
 
 ## CoAP over TCP (RFC 8323).
