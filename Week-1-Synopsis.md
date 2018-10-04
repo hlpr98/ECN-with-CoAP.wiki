@@ -76,21 +76,21 @@ Larger packet sizes, more memory requirements and more round trips in TCP restri
 ### Messaging Model
 The request/response model interaction model of CoAP over TCP is the same as CoAP over UDP. The major difference lies in the message framing. Since UDP is a non-reliable protocol, CoAP had to introduce optional reliability by defining CON, NON, ACK and RST, along with Message ID to identify duplicate messages (refer to the above paper for more information).
 
-CoAP over TCP modifies the framing mechanism to now utilise the byte stream provided by the TCP/TLS, which was previously on datagram transports provided by the UDP/DTLS. CoAP no longer has to support Acknowledgement messages or to detect duplicate messages.
+CoAP over TCP modifies the framing mechanism to now utilise the byte stream provided by the TCP/TLS, which was previously on datagram transports provided by the UDP/DTLS. Also, since TCP is a reliable protocol, _CoAP no longer has to support Acknowledgement messages or to detect duplicate messages._
 ```
-CoAP Client       CoAP Server                                        CoAP Client        CoAP Server
-|                           |                                        |                            |
-|       CON [0xbc90]        |                                        |     (-------) [------]     |
-|     GET /temperature      |                                        |      GET /temperature      |
-|       (Token 0x71)        |                                        |        (Token 0x71)        |
-+-------------------------->|                                        +--------------------------->|
-|                           |                                        |                            |
-|       ACK [0xbc90]        |                                        |     (-------) [------]     |
-|       2.05 Content        |                                        |         2.05 Content       |
-|       (Token 0x71)        |                                        |         (Token 0x71)       |
-|         "22.5 C"          |                                        |           "22.5 C"         |
-|<--------------------------+                                        |<---------------------------+
-|                           |                                        |                            |
-       CoAP over UDP                                                        CoAP over reliable
-                                                                                 transports
+CoAP Client       CoAP Server                            CoAP Client        CoAP Server
+|                           |                            |                            |
+|       CON [0xbc90]        |                            |     (-------) [------]     |
+|     GET /temperature      |                            |      GET /temperature      |
+|       (Token 0x71)        |                            |        (Token 0x71)        |
++-------------------------->|                            +--------------------------->|
+|                           |                            |                            |
+|       ACK [0xbc90]        |                            |     (-------) [------]     |
+|       2.05 Content        |                            |         2.05 Content       |
+|       (Token 0x71)        |                            |         (Token 0x71)       |
+|         "22.5 C"          |                            |           "22.5 C"         |
+|<--------------------------+                            |<---------------------------+
+|                           |                            |                            |
+       CoAP over UDP                                            CoAP over reliable
+                                                                    transports
 ```
