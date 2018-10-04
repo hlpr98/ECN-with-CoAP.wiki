@@ -53,6 +53,8 @@ CoAP provides a basic <b> Congestion Control</b> mechanism by using <i>Exponenti
 
 The advantages of the CoAP over MQTT have been well explained [here](https://www.quora.com/What-are-the-pros-and-cons-of-MQTT-versus-CoAP-as-IoT-protocols-for-resource-constrained-devices).
 
+Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Resources/CoAP_RFC7252_ANOTATED.pdf).
+
 ## CoAP over TCP (RFC 8323).
 CoAP (Constrained Application Protocol) is originally designed to be used over UDP. This document discusses the changes required to use CoAP over TCP.
 
