@@ -68,15 +68,23 @@ Annotated CoAP RFC [`RFC7252`] can be found [here](https://github.com/hlpr98/ECN
     - Every IoT device sends a small amount of data periodically to notify the server. Congestion could be caused due to large number of sensors.
     - All the sensors could be triggered to send notifications simultaneously due to the occurence of a special event.
 
-- Why not default CoAP Congestion: CoAP's default Congestion Control is not suitable for the dynamic networks like IoT. CoCoA uses the Network Status info which is already available to CoAP and provides better RTO(Retransmission Timeout) estimations. Every CON is retransmitted 4 times before declared as a failed transmission. Intially, a random value in [2, 3] is chosen. Then, Binary Exponential Backoff(BEB) is applied. Some reasons why this idea is not suitable for IoT networks:
+- **Why not default CoAP Congestion**: CoAP's default Congestion Control is not suitable for the dynamic networks like IoT. CoCoA uses the Network Status info which is already available to CoAP and provides better RTO(Retransmission Timeout) estimations. Every CON is retransmitted 4 times before declared as a failed transmission. Intially, a random value in [2, 3] is chosen. Then, Binary Exponential Backoff(BEB) is applied. Some reasons why this idea is not suitable for IoT networks:
     - The RTO is not based on any estimate of RTT(Round Trip Time). So, if RTO < RTT, then spurious retransmissions are possible.
     - CoAP is used in lossy networks(Bit Error Rate is high). So, very low values of RTO will lead to a lot of idle time.
 
 
-- Performance(CoCoA) >= Performance(Base CoAP), for all traffic scenarios
+- **Performance(CoCoA) >= Performance(Base CoAP)**, for all traffic scenarios
 - CoCoA comprises of - Adaptive RTO, RTO Aging, variable backoff factor (VBF)
 
-- Memory Footprint: CoCoA needs an order of magnitude higher memory per CoAP client. But this increase is much less than the memory used by components of CoAP like Datagram Transport Layer Security(DTLS).
+
+- **Adaptive RTO:** Uses exponentially weighted moving average(EWMA) of RTTs. In conventional networks, packet losses are only attributed due to network congestion, but in IoT networks packet losses also happen due to high BER.
+    - **Strong RTT**: RTT for a message that recieved an ACK before the sender went for retransmissions.
+    - **Weak RTT**: Messages that required atmost *two* retransmissions. These are necessary because there are a lot of packet losses.
+
+Strong and Weak RTO are defined in a corresponding manner. They have a distinct set of constants used in EWMA. Reference for EWMA - RFC 6298
+
+
+- **Memory Footprint**: CoCoA needs an order of magnitude higher memory per CoAP client. But this increase is much less than the memory used by components of CoAP like Datagram Transport Layer Security(DTLS).
 
 
 - tl, dr; In  comparison  to  default  CoAP,  CoCoA  increases  throughput  and  reduces  the  time it takes  for  a  network  to  process  traffic  bursts, while not sacrificing fairness. CoCoA consistently delivers a performance which is better than, or at least similar to, that of default CoAP
