@@ -11,6 +11,6 @@ This project aims to use principles of ECN along with CoAP by manipulating UDP. 
 
 - [x] Assignment of the project topic.
 - [x] Create the wiki page
-- [x] Study about CoAP (Constrained Application Protocol) over TCP and TLS (RFC 8323)
+- [x] Study about CoAP (Constrained Application Protocol) over TCP and TLS [(RFC 8323)](https://datatracker.ietf.org/doc/rfc8323/)
 - [x] Read about CoAP.
 - [ ] Read about [CoAP Congestion Control for the Internet of Things](https://ieeexplore.ieee.org/document/7509394) 
