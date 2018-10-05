@@ -116,7 +116,10 @@ RTO values become stale, if not calculated for a long time. This is because netw
 1. In the base-CoAP congestion control, pipelined messages can never be sent, because the max number of outstanding interactions is restricted to 1. Is this modified in CoCoA ?? Are pipelined exchanges important for IoT networks for improving throughput??
 
 
-## CoAP over TCP (RFC 8323).
+## CoAP over TCP (RFC 8323)
+
+(The document can be found here: https://tools.ietf.org/html/rfc8323)
+
 CoAP (Constrained Application Protocol) is originally designed to be used over UDP. This document discusses the changes required to use CoAP over TCP.
 
 ### Advantages and Disadvantages
@@ -214,4 +217,4 @@ Signalling messages share a common structure with the existing CoAP messages. Th
 
 ```
 
-_TODO:_ Learn about TLS Binding for CoAP over TCP. TLS usage guidelines are as same as that mentioned in [RFC 7925].
+**TLS Binding for CoAP over TCP:** The TLS guidelines for Internet of Things [[RFC 7925](https://tools.ietf.org/html/rfc7925)] applies here, including the guidance about cipher suites in that document that are derived from the mandatory-to-implement cipher suites defined in [[RFC 7252](https://tools.ietf.org/html/rfc7252)].
