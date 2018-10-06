@@ -13,4 +13,13 @@ This project aims to use principles of ECN along with CoAP by manipulating UDP. 
 - [x] Create the wiki page
 - [x] Study about CoAP (Constrained Application Protocol) over TCP and TLS [(RFC 8323)](https://datatracker.ietf.org/doc/rfc8323/)
 - [x] Read about CoAP.
-- [ ] Read about [CoAP Congestion Control for the Internet of Things](https://ieeexplore.ieee.org/document/7509394) 
+- [x] Read about [CoAP Congestion Control for the Internet of Things](https://ieeexplore.ieee.org/document/7509394) 
+
+<h3> Week 2: October 8 to October 14 </h3>
+
+- [ ] Understand the architecture of Contiki.
+- [ ] Discover the implementation details on how UDP is used by CoAP in Contiki.
+- [ ] Run some example simulations on COOJA. Mainly,
+     - [ ] Server-Client without Border router.
+     - [ ] Server-Client with Border router.
+- [ ] Learn to work with Wireshark.
