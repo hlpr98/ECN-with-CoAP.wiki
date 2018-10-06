@@ -43,4 +43,4 @@ CoAP is an application layer protocol, and traditionally it works with UDP as th
 - Are the 2 extra bits really required?
 
 ## NOTE:
-We note here that, the proposed IDEA 1 is a simpler problem than the IDEA 2.
+We note here that, the proposed IDEA 1 is a simpler problem than the IDEA 2 (which might very well be impossible to solve).
