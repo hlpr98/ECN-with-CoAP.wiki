@@ -56,6 +56,9 @@ SYN/ACK attack to flood a network link.
 1. There is no guarentee that the other end of the connection is ECN-enabled.
 2. If there is a malicious host at the other end of connection, this information could be used for improving the TCP SYN attack ie if CE is set by a router in the TCP SYN packet, we can purposely flood the network path by congesting the router/routers even more.
 
+TODO: section 4.3 and 4.4
+
+
 
 
 
