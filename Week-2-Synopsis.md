@@ -49,3 +49,5 @@ SYN/ACK packet (Check Figure 3)
 1. What are the reasons TCP packets can be dropped? Is it only congestion??
 2. Does ECN help with reducing the unfairness caused by packet drop with the previous congestion control mechanism?? How?
 3. Why wasn't the previous workflow of the responder setting Congestion Window = 1 sufficient? Justification for this new behaviour by the TCP responder? 
+4. In Section-4 (Discussion) paragraph-2, it is said that  "**Congestion is most likely to occur in**
+**the server-to-client direction**." Why is this true? Empirical studies? 
