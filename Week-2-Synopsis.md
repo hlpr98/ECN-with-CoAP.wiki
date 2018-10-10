@@ -44,6 +44,21 @@ the timer expires before the TCP responder receives an
 acknowledgement for the other end, the TCP responder resends the previously sent
 SYN/ACK packet (Check Figure 3)
 
+## Discussion:
+
+**Flooding Attack**:  the addition of ECN-Capability to SYN/ACK packets could
+allow SYN/ACK packets to persist for more hops along a network path
+before being dropped, thus adding somewhat to the ability of a
+SYN/ACK attack to flood a network link.
+- SYN/ACK Flood attacks or trying to congest a specific link is not possible.
+
+Why should we not use ECN in the TCP SYN packet:
+1. There is no guarentee that the other end of the connection is ECN-enabled.
+2. If there is a malicious host at the other end of connection, this information could be used for improving the TCP SYN attack ie if CE is set by a router in the TCP SYN packet, we can purposely flood the network path by congesting the router/routers even more.
+
+
+
+
 
 ### Doubts:
 1. What are the reasons TCP packets can be dropped? Is it only congestion??
