@@ -1,4 +1,35 @@
+## Addition of ECN codepoints to IP: [RFC 3168]
+
+Traditionally, TCP uses packet drops as an indication of congestion.  TCP’s congestion control and avoidance algorithms are based on the   notion that the network is a black-box. The network’s state of congestion or otherwise is determined by end systems probing for the network state, by gradually increasing the load on the network (by increasing the window of packets that are outstanding in the network) until the network becomes congested and a packet is lost. This causes the queues at the bottleneck router to build up. With most packet drop policies at the router that are not sensitive to the load placed by each individual flow, this means that some of the packets of latency-sensitive flows may be dropped. In addition, such drop policies lead to   synchronization of loss across multiple flows.
+
+Active queue management mechanisms detect congestion before the queue   overflows, and provide an indication of this congestion to the end   nodes. Thus, active queue management can reduce unnecessary queuing   delay for all traffic sharing that queue. It also means that, transport protocols with mechanisms for congestion control (e.g., TCP) do not have to rely on buffer overflow as the only indication of congestion.
+
+But it is important to note that, in the absence of ECN, AQM is restricted to using packet drops as a mechanism for congestion 
+indication.
+
+Thus, AQM can set a Congestion Experienced (CE) codepoint in the packet   header instead of dropping the packet, when such a field is provided   in the IP header and understood by the transport protocol. The use of the CE codepoint with ECN allows the receiver(s) to receive the   packet, avoiding the potential for excessive delays due to  retransmissions after packet losses.
+
+The following are the different codepoints ECN provides:
+```
++-----+-----+
+| ECN FIELD |
++-----+-----+
+  ECT   CE        [Obsolete] RFC 2481 names for the ECN bits. 
+  0     0         Not-ECT
+  0     1         ECT(1)         
+  1     0         ECT(0)         
+  1     1         CE
+```
+Bits 6 and 7 in the IPv4 TOS octet are designated as the ECN field.
+
+ECN mandates that, upon the receipt by an ECN-Capable transport of a single CE packet, the congestion control algorithms followed at the end-systems must be essentially the same as the congestion control response to a single dropped packet. One reason fro this is to accommodate the incremental deployment of ECN in both end systems and in routers. An additional goal is that the end-systems should react to congestion at most once per window of data, to avoid reacting multiple times to multiple indications of congestion within a round-trip time.
+
+At a router, the CE codepoint of an ECN-Capable packet should only be set if the router would otherwise have dropped the packet as an indication of congestion to the end nodes.
+
+When a CE packet (i.e., a packet that has the CE codepoint set) is   received by a router, the CE codepoint is left unchanged, and the packet is transmitted as usual.
+
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
+
 - When the router detects congestion before buffer overflow, the router can provide a congestion indication either by dropping a packet or by setting the Congestion Experienced (CE) codepoint in the Explicit Congestion Notification (ECN) field in the IP header [RFC3168].
 
 - RFC 3168 [RFC3168] does not specify the use of ECN for the first SYN/ACK packet itself. However, because of the high cost to the TCP transfer of having a SYN/ACK packet dropped, with the resulting retransmission timeout, rfc5562 specifies the use of ECN for the SYN/ACK packet itself.
@@ -65,7 +96,11 @@ TODO: section 4.3 and 4.4
 
 ### Doubts:
 1. What are the reasons TCP packets can be dropped? Is it only congestion??
+
+     <b>Ans:</b> [This article](https://dveo.com/pdf/What-Causes-Packet-Loss-in-IP-Networks-Article.pdf) provides a very good answer to this question.
 2. Does ECN help with reducing the unfairness caused by packet drop with the previous congestion control mechanism?? How?
+
+     <b>Ans:</b> ECN is deployed incrementally on the routers hence is backward compatible with previous congestion notification mechanisms. ECN also mandates that the response to a CE notification should be same as that for a packet drop due to congestion.
 3. Why wasn't the previous workflow of the responder setting Congestion Window = 1 sufficient? Justification for this new behaviour by the TCP responder? 
 4. In Section-4 (Discussion) paragraph-2, it is said that  "**Congestion is most likely to occur in**
 **the server-to-client direction**." Why is this true? Empirical studies? 
