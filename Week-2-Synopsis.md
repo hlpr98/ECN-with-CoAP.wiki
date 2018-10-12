@@ -40,6 +40,29 @@ For a TCP connection, a typical sequence of events in an ECN-based reaction to c
 - The sender receives the TCP ACK with ECN-Echo set, and reacts to      the congestion as if a packet had been dropped.
 - The sender sets the CWR flag in the TCP header of the next packet sent to the receiver to acknowledge its receipt of and reaction to the ECN-Echo flag.
 
+In the TCP connection setup phase, the source and destination TCPs exchange information about their willingness to use ECN. Subsequent to the completion of this negotiation, the TCP sender sets an ECT codepoint in the IP header of data packets to indicate to the network that the transport is capable and willing to participate in ECN for this packet.
+
+A receiver will respond to incoming data packets that have the CE codepoint set in the IP header by setting ECE in outgoing TCP Acknowledgement (ACK) packets. And a sender will respond to incoming packets that have ECE set by reducing the congestion window and setting CWR when appropriate.
+
+According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It also says that TCP should not react to congestion indications more than once every window of data.
+
+[RFC 3168] says that, ECN-capable TCP implementations must not set either ECT codepoint (ECT(0) or ECT(1)) in the IP header for retransmitted data packets, and that the TCP data receiver should ignore the ECN field on arriving data packets that are outside of the receiver’s current window. The reasons for this are:
+
+- If the TCP sender were to set an ECT codepoint on a retransmitted packet, then if an unnecessarily-retransmitted packet was later dropped in the network, the end nodes would never receive the indication of congestion from the router setting the CE codepoint Thus, setting an ECT codepoint on retransmitted data packets is not consistent with the robust delivery of the congestion indication even for packets that are later dropped in the network.
+- To protect against an attacker capable of spoofing the IP source address of the TCP sender could send data packets with arbitrary sequence numbers, with the CE codepoint set in the IP header. More info on this is in section 6.1.5 in [RFC 3168].
+
+### Advantages of ECN
+
+- Avoid unnecessary packet drops for short or delay-sensitive TCP connections.
+- Avoiding some unnecessary retransmit timeouts in TCP.
+
+### Disadvantages of ECN
+
+- A non-compliant TCP connection could falsely advertise itself as ECN-capable.
+- A TCP ACK packet carrying an ECN-Echo message could itself be dropped in the network. This issue is is addressed by the addition of the CWR flag in the TCP header.
+
+
+
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
 
 - When the router detects congestion before buffer overflow, the router can provide a congestion indication either by dropping a packet or by setting the Congestion Experienced (CE) codepoint in the Explicit Congestion Notification (ECN) field in the IP header [RFC3168].
