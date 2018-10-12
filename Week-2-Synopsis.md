@@ -79,7 +79,9 @@ According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It a
 
     <b>Ans:</b> As mentioned in <b>Section 20.2</b> in the same RFC (RFC 3168) "The primary motivation for the two ECT codepoints is to provide a one-bit ECN nonce". (A nonce is something used only for an occasion). It "allows the development of mechanisms for the sender to probabilistically verify that network elements are not erasing the CE codepoint"  
   
-    For example, consider the scenario where a router could make some changes in the ECN bits that would result in effectively erasing the congestion indication after it had been set by a router upstream. It can do so by replacing the CE codepoint with ECT(0) or ECT(1) codepoints. But with the use of two ECT codepoints a router erasing the CE codepoint has no way to know whether the original ECT codepoint was ECT(0) or ECT(1). Hence with a probability of 0.5 we can detect such erasures of the CE codepoint.
+    For example, consider the scenario where a router could make some changes in the ECN bits that would result in effectively erasing the congestion indication after it had been set by a router upstream. It can do so by replacing the CE codepoint with ECT(0) or ECT(1) codepoints. But with the use of two ECT codepoints a router erasing the CE codepoint has no way to know whether the original ECT codepoint was ECT(0) or ECT(1). Hence with a probability of 0.5 we can detect such erasures of the CE codepoint.  
+  
+    The other (minor) reasons for the use of two ECT codepoints, along with some of the alternate possibilities for the fourth ECT codepoint, is mentioned in **Section 20.2**
 
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
 
