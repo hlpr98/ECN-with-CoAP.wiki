@@ -28,6 +28,18 @@ At a router, the CE codepoint of an ECN-Capable packet should only be set if the
 
 When a CE packet (i.e., a packet that has the CE codepoint set) is   received by a router, the CE codepoint is left unchanged, and the packet is transmitted as usual.
 
+The TCP mechanism for negotiating ECN-Capability uses the ECN-Echo (ECE) flag in the TCP header. Bit 9 in the Reserved field of the TCP header is designated as the ECN-Echo flag.
+
+To enable the TCP receiver to determine when to stop setting the ECN-Echo flag, we introduce a second new flag in the TCP header, the CWR flag. The CWR flag is assigned to Bit 8 in the Reserved field of the TCP header.
+
+For a TCP connection, a typical sequence of events in an ECN-based reaction to congestion is as follows:
+
+- An ECT codepoint is set in packets transmitted by the sender to   indicate that ECN is supported by the transport entities for these packets.
+- An ECN-capable router detects impending congestion and detects that an ECT codepoint is set in the packet it is about to drop. Instead of dropping the packet, the router chooses to set the CE codepoint in the IP header and forwards the packet.
+- The receiver receives the packet with the CE codepoint set, and       sets the ECN-Echo flag in its next TCP ACK sent to the sender.
+- The sender receives the TCP ACK with ECN-Echo set, and reacts to      the congestion as if a packet had been dropped.
+- The sender sets the CWR flag in the TCP header of the next packet sent to the receiver to acknowledge its receipt of and reaction to the ECN-Echo flag.
+
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
 
 - When the router detects congestion before buffer overflow, the router can provide a congestion indication either by dropping a packet or by setting the Congestion Experienced (CE) codepoint in the Explicit Congestion Notification (ECN) field in the IP header [RFC3168].
@@ -105,5 +117,5 @@ TODO: section 4.3 and 4.4
 4. In Section-4 (Discussion) paragraph-2, it is said that  "**Congestion is most likely to occur in**
 **the server-to-client direction**." Why is this true? Empirical studies?
 
-    <b>Ans:</b> RFC 5562 is written keeping the conventional client-server communication in mind. And in most of the client-server communication, the data transfer from the server to the client (i.e., the downstream data w.r.t the client) is much higher than the data transfer from the client to the server (i.e., the upstream data w.r.t the client). And since this inequality of data transfer is dominant in the Internet, congestion is most likely to occur during server-to-client communication. This is also the reason for the unequal bandwidth distribution for upstream and downstream data transfer.  
+    <b>Ans:</b> RFC 5562 is written keeping the conventional client-server communication in mind. And in most of the client-server communication, the data transfer from the server to the client (i.e., the downstream data w.r.t the client) is much higher than the data transfer from the client to the server (i.e., the upstream data w.r.t the client). And since this inequality of data transfer is dominant in the Internet, congestion is most likely to occur during server-to-client communication. This is also the reason for the unequal bandwidth distribution for upstream and downstream data transfer. </ br>
     This will be reversed in out situation. The data transfer from client side is usually much higher than the data from the server end.
