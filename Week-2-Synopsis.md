@@ -39,7 +39,7 @@ When a CE packet (i.e., a packet that has the CE codepoint set) is   received by
 
 The TCP mechanism for negotiating ECN-Capability uses the ECN-Echo (ECE) flag in the TCP header. Bit 9 in the Reserved field of the TCP header is designated as the ECN-Echo flag.
 
-To enable the TCP receiver to determine when to stop setting the ECN-Echo flag, we introduce a second new flag in the TCP header, the CWR flag. The CWR flag is assigned to Bit 8 in the Reserved field of the TCP header.
+To enable the TCP receiver to determine when to stop setting the ECN-Echo flag, there is a second new flag in the TCP header, the CWR flag. The CWR flag is assigned to Bit 8 in the Reserved field of the TCP header.
 
 For a TCP connection, a typical sequence of events in an ECN-based reaction to congestion is as follows:
 
