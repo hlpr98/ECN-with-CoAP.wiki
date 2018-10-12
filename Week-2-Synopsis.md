@@ -1,14 +1,21 @@
+This page summarises our work in week 2. It also provides a synopsis of the works done.
+
 ## Addition of ECN codepoints to IP: [RFC 3168]
+
+### Congestion control mechanisms pre-ECN
 
 Traditionally, TCP uses packet drops as an indication of congestion.  TCP’s congestion control and avoidance algorithms are based on the   notion that the network is a black-box. The network’s state of congestion or otherwise is determined by end systems probing for the network state, by gradually increasing the load on the network (by increasing the window of packets that are outstanding in the network) until the network becomes congested and a packet is lost. This causes the queues at the bottleneck router to build up. With most packet drop policies at the router that are not sensitive to the load placed by each individual flow, this means that some of the packets of latency-sensitive flows may be dropped. In addition, such drop policies lead to   synchronization of loss across multiple flows.
 
-Active queue management mechanisms detect congestion before the queue   overflows, and provide an indication of this congestion to the end   nodes. Thus, active queue management can reduce unnecessary queuing   delay for all traffic sharing that queue. It also means that, transport protocols with mechanisms for congestion control (e.g., TCP) do not have to rely on buffer overflow as the only indication of congestion.
+### AQM
+
+<b>Active queue management (AQM)</b> mechanisms detect congestion before the queue overflows, and provide an indication of this congestion to the end nodes. Thus, active queue management can reduce unnecessary queuing   delay for all traffic sharing that queue. It also means that, transport protocols with mechanisms for congestion control (e.g., TCP) do not have to rely on buffer overflow as the only indication of congestion.
 
 But it is important to note that, in the absence of ECN, AQM is restricted to using packet drops as a mechanism for congestion 
 indication.
 
 Thus, AQM can set a Congestion Experienced (CE) codepoint in the packet   header instead of dropping the packet, when such a field is provided   in the IP header and understood by the transport protocol. The use of the CE codepoint with ECN allows the receiver(s) to receive the   packet, avoiding the potential for excessive delays due to  retransmissions after packet losses.
 
+### ECN at IP level
 The following are the different codepoints ECN provides:
 ```
 +-----+-----+
@@ -28,6 +35,8 @@ At a router, the CE codepoint of an ECN-Capable packet should only be set if the
 
 When a CE packet (i.e., a packet that has the CE codepoint set) is   received by a router, the CE codepoint is left unchanged, and the packet is transmitted as usual.
 
+### ECN at TCP level
+
 The TCP mechanism for negotiating ECN-Capability uses the ECN-Echo (ECE) flag in the TCP header. Bit 9 in the Reserved field of the TCP header is designated as the ECN-Echo flag.
 
 To enable the TCP receiver to determine when to stop setting the ECN-Echo flag, we introduce a second new flag in the TCP header, the CWR flag. The CWR flag is assigned to Bit 8 in the Reserved field of the TCP header.
@@ -43,6 +52,8 @@ For a TCP connection, a typical sequence of events in an ECN-based reaction to c
 In the TCP connection setup phase, the source and destination TCPs exchange information about their willingness to use ECN. Subsequent to the completion of this negotiation, the TCP sender sets an ECT codepoint in the IP header of data packets to indicate to the network that the transport is capable and willing to participate in ECN for this packet.
 
 A receiver will respond to incoming data packets that have the CE codepoint set in the IP header by setting ECE in outgoing TCP Acknowledgement (ACK) packets. And a sender will respond to incoming packets that have ECE set by reducing the congestion window and setting CWR when appropriate.
+
+### Certain implementation details mandated by `RFC 3168`
 
 According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It also says that TCP should not react to congestion indications more than once every window of data.
 
@@ -61,7 +72,10 @@ According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It a
 - A non-compliant TCP connection could falsely advertise itself as ECN-capable.
 - A TCP ACK packet carrying an ECN-Echo message could itself be dropped in the network. This issue is is addressed by the addition of the CWR flag in the TCP header.
 
+### Doubts
 
+- How is the interface between the IP and TCP designed for the ECN to work?
+- What is the necessity for two different ECT codepoints?
 
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
 
@@ -123,11 +137,6 @@ SYN/ACK attack to flood a network link.
 2. If there is a malicious host at the other end of connection, this information could be used for improving the TCP SYN attack ie if CE is set by a router in the TCP SYN packet, we can purposely flood the network path by congesting the router/routers even more.
 
 TODO: section 4.3 and 4.4
-
-
-
-
-
 
 ### Doubts:
 1. What are the reasons TCP packets can be dropped? Is it only congestion??
