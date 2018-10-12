@@ -74,8 +74,8 @@ According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It a
 
 ### Doubts
 
-- How is the interface between the IP and TCP designed for the ECN to work?
-- What is the necessity for two different ECT codepoints?
+1. How is the interface between the IP and TCP designed for the ECN to work?
+2. What is the necessity for two different ECT codepoints?
 
     <b>Ans:</b> As mentioned in <b>Section 20.2</b> in the same RFC (RFC 3168) "The primary motivation for the two ECT codepoints is to provide a one-bit ECN nonce". (A nonce is something used only for an occasion). It "allows the development of mechanisms for the sender to probabilistically verify that network elements are not erasing the CE codepoint"  
   
