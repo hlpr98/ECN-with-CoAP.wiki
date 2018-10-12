@@ -77,6 +77,10 @@ According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It a
 - How is the interface between the IP and TCP designed for the ECN to work?
 - What is the necessity for two different ECT codepoints?
 
+    <b>Ans:</b> As mentioned in <b>Section 20.2</b> in the same RFC (RFC 3168) "The primary motivation for the two ECT codepoints is to provide a one-bit ECN nonce". (A nonce is something used only for an occasion). It "allows the development of mechanisms for the sender to probabilistically verify that network elements are not erasing the CE codepoint"  
+  
+    For example, consider the scenario where a router could make some changes in the ECN bits that would result in effectively erasing the congestion indication after it had been set by a router upstream. It can do so by replacing the CE codepoint with ECT(0) or ECT(1) codepoints. But with the use of two ECT codepoints a router erasing the CE codepoint has no way to know whether the original ECT codepoint was ECT(0) or ECT(1). Hence with a probability of 0.5 we can detect such erasures of the CE codepoint.
+
 ## Using ECN codepoints in SYN/ACK packets: [RFC 5562]
 
 - When the router detects congestion before buffer overflow, the router can provide a congestion indication either by dropping a packet or by setting the Congestion Experienced (CE) codepoint in the Explicit Congestion Notification (ECN) field in the IP header [RFC3168].
@@ -149,5 +153,6 @@ TODO: section 4.3 and 4.4
 4. In Section-4 (Discussion) paragraph-2, it is said that  "**Congestion is most likely to occur in**
 **the server-to-client direction**." Why is this true? Empirical studies?
 
-    <b>Ans:</b> RFC 5562 is written keeping the conventional client-server communication in mind. And in most of the client-server communication, the data transfer from the server to the client (i.e., the downstream data w.r.t the client) is much higher than the data transfer from the client to the server (i.e., the upstream data w.r.t the client). And since this inequality of data transfer is dominant in the Internet, congestion is most likely to occur during server-to-client communication. This is also the reason for the unequal bandwidth distribution for upstream and downstream data transfer. </ br>
+    <b>Ans:</b> RFC 5562 is written keeping the conventional client-server communication in mind. And in most of the client-server communication, the data transfer from the server to the client (i.e., the downstream data w.r.t the client) is much higher than the data transfer from the client to the server (i.e., the upstream data w.r.t the client). And since this inequality of data transfer is dominant in the Internet, congestion is most likely to occur during server-to-client communication. This is also the reason for the unequal bandwidth distribution for upstream and downstream data transfer.  
+  
     This will be reversed in out situation. The data transfer from client side is usually much higher than the data from the server end.
