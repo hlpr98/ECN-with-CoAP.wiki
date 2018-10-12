@@ -75,6 +75,8 @@ According to [RFC 3168], a host must not set ECT on SYN or SYN-ACK packets. It a
 ### Doubts
 
 1. How is the interface between the IP and TCP designed for the ECN to work?
+
+    <b>Ans:</b> An implementation of ECN in NS-3 can be found [here](https://github.com/shravya-ks/ECN-ns3) and a implementation plan is found [here](https://www.nsnam.org/wiki/ECN_support_for_qdiscs_in_ns-3).
 2. What is the necessity for two different ECT codepoints?
 
     <b>Ans:</b> As mentioned in <b>Section 20.2</b> in the same RFC (RFC 3168) "The primary motivation for the two ECT codepoints is to provide a one-bit ECN nonce". (A nonce is something used only for an occasion). It "allows the development of mechanisms for the sender to probabilistically verify that network elements are not erasing the CE codepoint"  
