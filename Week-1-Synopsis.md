@@ -38,7 +38,14 @@ The CoAP <b>message format</b> starts with a fixed-size 4-byte header.  This is 
  |1 1 1 1 1 1 1 1|    Payload (if any) ...
  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-Here the 8 bit <b>code</b> talks about the class of message. A message could be either of the classes,  <b>request (0), a success response (2), a client error response (4), or a server error response (5)</b>. Code <b>0.00 indicates an Empty message</b>.
+Here the 8 bit <b>code</b> talks about the class of message. A message could be either of the classes,  <b>request (0), a success response (2), a client error response (4), or a server error response (5)</b>. Code <b>0.00 indicates an Empty message</b>. All Code values are assigned by sub-registries according to the following ranges (as described in section 12.1):
+- 0.00 :- Indicates an Empty message.
+- 0.01-0.31 :- Indicates a request. Values in this range are assigned by             the "CoAP Method Codes" sub-registry.
+- 1.00-1.31 :- Reserved.
+- 2.00-5.31 :- Indicates a response. Values in this range are assigned by the "CoAP Response Codes" sub-registry.
+- 6.00-7.31 :- Reserved.
+
+ 
 
 <b>Message ID</b> is a 16-bit field used to identify the message and hence provide reliability and duplicate detection.
 
