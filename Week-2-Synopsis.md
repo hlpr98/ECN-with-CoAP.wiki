@@ -43,15 +43,17 @@ To enable the TCP receiver to determine when to stop setting the ECN-Echo flag, 
 
 For a TCP connection, a typical sequence of events in an ECN-based reaction to congestion is as follows:
 
-- An ECT codepoint is set in packets transmitted by the sender to   indicate that ECN is supported by the transport entities for these packets.
+- An ECT codepoint is set in packets transmitted by the sender to indicate that ECN is supported by the transport entities for these packets.
 - An ECN-capable router detects impending congestion and detects that an ECT codepoint is set in the packet it is about to drop. Instead of dropping the packet, the router chooses to set the CE codepoint in the IP header and forwards the packet.
-- The receiver receives the packet with the CE codepoint set, and       sets the ECN-Echo flag in its next TCP ACK sent to the sender.
-- The sender receives the TCP ACK with ECN-Echo set, and reacts to      the congestion as if a packet had been dropped.
+- The receiver receives the packet with the CE codepoint set, and sets the ECN-Echo flag in its next TCP ACK sent to the sender.
+- The sender receives the TCP ACK with ECN-Echo set, and reacts to the congestion as if a packet had been dropped.
 - The sender sets the CWR flag in the TCP header of the next packet sent to the receiver to acknowledge its receipt of and reaction to the ECN-Echo flag.
 
 In the TCP connection setup phase, the source and destination TCPs exchange information about their willingness to use ECN. Subsequent to the completion of this negotiation, the TCP sender sets an ECT codepoint in the IP header of data packets to indicate to the network that the transport is capable and willing to participate in ECN for this packet.
 
 A receiver will respond to incoming data packets that have the CE codepoint set in the IP header by setting ECE in outgoing TCP Acknowledgement (ACK) packets. And a sender will respond to incoming packets that have ECE set by reducing the congestion window and setting CWR when appropriate.
+
+It is very important to note that, the rules for ECN initiation and usage forbid the hosts from setting ECN bits in IP as an implicit signal that the other host ECN-capable.
 
 ### Certain implementation details mandated by `RFC 3168`
 
