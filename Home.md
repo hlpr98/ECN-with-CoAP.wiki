@@ -18,9 +18,14 @@ This project aims to use principles of ECN along with CoAP by manipulating UDP. 
 <h3> Week 2: October 8 to October 14 </h3>
 
 - [x] Read about ECN ([RFC 3168](https://tools.ietf.org/pdf/rfc3168.pdf) and [RFC 5562](https://tools.ietf.org/pdf/rfc5562.pdf))
-- [ ] Understand the architecture of Contiki.
-- [ ] Discover the implementation details on how UDP is used by CoAP in Contiki.
-- [ ] Run some example simulations on COOJA. Mainly,
-     - [ ] Server-Client without Border router.
-     - [ ] Server-Client with Border router.
 - [x] Learn to work with Wireshark.
+
+[In Progress] Understand the architecture of Contiki.
+
+[Held off] Discover the implementation details on how UDP is used by CoAP in Contiki.
+
+[Held off] Run some example simulations on COOJA. Mainly, Server-Client without Border router and Server-Client with Border router.
+
+<h3> Week 3: October 15 to October 21 </h3>
+
+- [ ] Come up with a way to incorporate ECN with CoAP.
