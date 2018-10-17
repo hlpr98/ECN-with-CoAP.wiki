@@ -1,4 +1,4 @@
-This page summarises our view of the problem and the solution ideas that we have. This page also provides the challenges that we face, doubts and queries that we have on each of the ideas.
+This section summarises our view of the problem and the solution ideas that we have. This page also provides the challenges that we face, doubts and queries that we have on each of the ideas.
 
 # IDEAS
 
@@ -42,5 +42,34 @@ CoAP is an application layer protocol, and traditionally it works with UDP as th
 - Does our approach require any changes in the routing protocols?
 - Are the 2 extra bits really required?
 
-## NOTE:
-We note here that, the proposed IDEA 1 is a simpler problem than the IDEA 2 (which might very well be impossible to solve).
+<hr></hr>
+
+This section summarises the solution method we came up with for incorporating ECN with CoAP. It portrays the incremental development in the solution. 
+
+# SOLUTION
+
+## Date : October 13
+
+<h3>TODO : </h3>Figure out a way to accommodate ECN notification bits in CoAP header
+
+### Solution:
+The ECN notification bits can be accommodated in the `CODE` field of the CoAP header. Presently the `CODE` field values
+1.00 to 1.31, 6.00 to 6.31 and 7.00 to 7.31 are reserved and unused.
+
+We did not go with the idea of using the `OPTION` field bits for this purpose because of the importance it carries and the community's ethic toward it.
+
+## TODO : 
+Figure out which type of messages would have ECN notifications.
+
+### Solution :
+We think that it is logical to have ECN notifications only for those messages which require reliable transmission. And since the only type of message that provides reliable transmission in CoAP is <b>Confirmable message (CON)</b>, only CON messages will have the ECN notifications.
+ 
+<h3>TODO : </h3>Figure out way to let each end point know that the other end point in ECN capable or not
+
+### Solution:
+Since only every message (from the application) is fragmented and sent as a series of packets, it is safe to assume that each message (from the application) transmitted is fragmented into at least 2 packets at the CoAP level. Hence the first packet of the bunch can carry the information about the ECN capability of <b>Host A</b> to <b>Host B</b> and the ACK to this packet from <b>Host B</b> could carry the ECN capability of <b>Host B</b> and this would be similar to the <b>ECN initialisation</b>. Since CoAP follows <b>Stop and Wait</b> for the CON packets, which implies any other packet of the message (from the application) will be able to use the ECN initialisation data obtained from the first packet transmission, this solution would work.
+
+### Challenges & Doubts:
+
+- How to have ECN initilisation when the first packet itself experiences congestion?
+- Is it necessary to solve the issue of "first packet itself experiencing congestion"?
