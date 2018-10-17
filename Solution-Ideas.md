@@ -73,3 +73,11 @@ Since only every message (from the application) is fragmented and sent as a seri
 
 - How to have ECN initilisation when the first packet itself experiences congestion?
 - Is it necessary to solve the issue of "first packet itself experiencing congestion"?
+
+### Discovery :
+Core CoAP messages must be small enough to fit into their link-layer packets (~ 64 KiB for UDP) but, in any case the RFC states that:
+- it SHOULD fit within a single IP packet to avoid IP fragmentation (MTU of 1280 for IPv6). If nothing is known about the size of the headers, good upper bounds are 1152 bytes for the message size and 1024 bytes for the payload size;
+or less to avoid adaptation layer fragmentation (60-80 bytes for 6LoWPAN networks);
+- if you need to transfer larger payloads, this IETF draft extends core CoAP with new options for transferring multiple blocks of information from a resource representation in multiple request-response pair (so you can transfer more than 64KiB per message).
+
+Hence the given solution works only for a few CoAP transmissions since most of them are non fragmented messages.
