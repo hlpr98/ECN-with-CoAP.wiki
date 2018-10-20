@@ -90,11 +90,11 @@ Figure out way to let each end point know that the other end point in ECN capabl
 
 ### Solution : 
 
-From the "discovery" above, we understand that almost all the messages( from the application) are sent without fragmentation. Hence the solution discussed earlier won't work. We also note that unlike TCP we cannot have 3 way handshake in CoAP. Thus the only way to have ECN in CoAP  would be iff the <b>Host A</b> already knew about the ECN capabilities of the <b>Host B</b>.
+From the "discovery" above, we understand that almost all the messages (from the application) are sent without fragmentation. Hence the solution discussed earlier won't work. We also note that unlike TCP we cannot have 3 way handshake in CoAP. Thus the only way to have ECN in CoAP  would be iff the <b>Host A</b> already knew about the ECN capabilities of the <b>Host B</b>.
 
-We also note that, CoAP is a protocol that is mostly implemented in a constrained IOT environment. Generally, each CoAP node communicates with only a few, finite number of, CoaP nodes.
+We also note that, CoAP is a protocol that is mostly implemented in a constrained IOT environment. Generally, each CoAP node communicates with only a few, finite number of, CoAP nodes.
 
-So the solution for this problem would be to store the ECN capabilities of each of the possible destination CoAP nodes in the host. And since the number of destination nodes is very few, the amount of memory required for this is very small. 
+So the solution for this problem would be to store the ECN capabilities of each of the possible destination CoAP nodes in the host. And since the number of destination nodes is very few, the amount of memory required for this is very small. Let the data-structure used for this storage be called <b>ECN capabilities table</b>.
 
 ### TODO :
 
