@@ -85,7 +85,8 @@ Hence the given solution works only for a few CoAP transmissions since most of t
 ## Date : October 19
 
 ### TODO : 
-Figure out which type of messages would have ECN notifications.
+
+Figure out way to let each end point know that the other end point in ECN capable or not
 
 ### Solution : 
 
@@ -95,13 +96,28 @@ We also note that, CoAP is a protocol that is mostly implemented in a constraine
 
 So the solution for this problem would be to store the ECN capabilities of each of the possible destination CoAP nodes in the host. And since the number of destination nodes is very few, the amount of memory required for this is very small. 
 
-Hence the steps in each CoAP communication between <b>Host A</b> and <b>Host B</b> would be as follows :
+### TODO :
+
+Figure out a way to have ECN capable communication using the ECN capability info of each host.
+
+### Solution :
+
+The <i>CoAP Header</i> is used for communicating the ECN capability of the host, acknowledgement of the congestion (ECN-Echo) and CWR flag. The <i>IP Header</i> is used for congestion notifications as suggested  in `RFC 3168`.
+
+The steps in each CoAP communication between <b>Host A</b> and <b>Host B</b> would be as follows :
 
 - <b>Host A</b> receive the message to be sent to <b>Host B</b>, from the application.
-- <b>Host A</b> checks in its <b>ECN capabilities table</b> to see if <b>Host B</b> is ECN capable or not. If <b>Host B</b> is ECN capable then <b>Host A</b> sets the ECN bits in the <i>both IP header and the CoAP header</i> and sends the packet. If the <b>Host B</b> is not ECN capable, then <b>Host A</b> sets the ECN bits only in the <i>CoAP header and not in the IP header</i>  and sends the packet.
+- <b>Host A</b> checks in its <b>ECN capabilities table</b> to see if <b>Host B</b> is ECN capable or not. If <b>Host B</b> is ECN capable then <b>Host A</b> sets the ECN bits in <i>both the IP header and the CoAP header</i> and sends the packet. If the <b>Host B</b> is not ECN capable, then <b>Host A</b> sets the ECN bits only in the <i>CoAP header and not in the IP header</i>  and sends the packet.
 - <b>Host B</b> on receiving the message, sends the acknowledgement. In the ACK, <b>Host B</b> sets the ECN bits in the CoAP header to signify its ECN capabilities. If the CON message header said that <b>Host A</b> was ECN capable, <b>Host B</b> sets the ECN bits in IP header of the ACK packet else IP header is not touched.
 <b>Host B</b> also updates its entry of <b>Host A</b> in the <b>ECN capabilities table</b>, using the info about the ECN capability of <b>Host A</b> in the CON CoAP header.
 - <b>Host A</b> upon receiving the ACK, updates its entry of <b>Host B</b> in the <b>ECN capabilities table</b>, using the info about the ECN capability of <b>Host B</b> in the ACK CoAP header.
 
-The hosts do not set ECN bits in the IP Header for retransmissions even if both the hosts are ECN capable in order to avoid DoS attacks.But the ECN bits of CoAP header are always set to signify the ECN capabilities of the Hosts.
+The hosts do not set ECN bits in the IP Header for retransmissions even if both the hosts are ECN capable in order to avoid DoS attacks. But the ECN bits of CoAP header are always set to signify the ECN capabilities of the Hosts.
 
+The above mentioned steps for communication is for a <i>Peer-to-Peer</i> architecture. It the architecture were to be a <i>Server-Client</i> architecture, then the <b>Host B</b> (which here is the server), would not need to have an <b>ECN capabilities table</b> since it could just use the info in the CoAP header itself. But the <b>Host A</b> (which here is the client) needs to always have the <b>ECN capabilities table</b>.
+
+### Challenges and Doubts :
+
+- How and when to set the CWR flag?
+- How to communicate and use the CWR flag?
+- How to set and communicate the ECN-Echo (ECE)?
