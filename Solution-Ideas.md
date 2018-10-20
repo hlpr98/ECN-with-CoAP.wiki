@@ -58,7 +58,7 @@ The ECN notification bits can be accommodated in the `CODE` field of the CoAP he
 
 We did not go with the idea of using the `OPTION` field bits for this purpose because of the importance it carries and the community's ethic toward it.
 
-## TODO : 
+### TODO : 
 Figure out which type of messages would have ECN notifications.
 
 ### Solution :
@@ -81,3 +81,27 @@ or less to avoid adaptation layer fragmentation (60-80 bytes for 6LoWPAN network
 - if you need to transfer larger payloads, this IETF draft extends core CoAP with new options for transferring multiple blocks of information from a resource representation in multiple request-response pair (so you can transfer more than 64KiB per message).
 
 Hence the given solution works only for a few CoAP transmissions since most of them are non fragmented messages.
+
+## Date : October 19
+
+### TODO : 
+Figure out which type of messages would have ECN notifications.
+
+### Solution : 
+
+From the "discovery" above, we understand that almost all the messages( from the application) are sent without fragmentation. Hence the solution discussed earlier won't work. We also note that unlike TCP we cannot have 3 way handshake in CoAP. Thus the only way to have ECN in CoAP  would be iff the <b>Host A</b> already knew about the ECN capabilities of the <b>Host B</b>.
+
+We also note that, CoAP is a protocol that is mostly implemented in a constrained IOT environment. Generally, each CoAP node communicates with only a few, finite number of, CoaP nodes.
+
+So the solution for this problem would be to store the ECN capabilities of each of the possible destination CoAP nodes in the host. And since the number of destination nodes is very few, the amount of memory required for this is very small. 
+
+Hence the steps in each CoAP communication between <b>Host A</b> and <b>Host B</b> would be as follows :
+
+- <b>Host A</b> receive the message to be sent to <b>Host B</b>, from the application.
+- <b>Host A</b> checks in its <b>ECN capabilities table</b> to see if <b>Host B</b> is ECN capable or not. If <b>Host B</b> is ECN capable then <b>Host A</b> sets the ECN bits in the <i>both IP header and the CoAP header</i> and sends the packet. If the <b>Host B</b> is not ECN capable, then <b>Host A</b> sets the ECN bits only in the <i>CoAP header and not in the IP header</i>  and sends the packet.
+- <b>Host B</b> on receiving the message, sends the acknowledgement. In the ACK, <b>Host B</b> sets the ECN bits in the CoAP header to signify its ECN capabilities. If the CON message header said that <b>Host A</b> was ECN capable, <b>Host B</b> sets the ECN bits in IP header of the ACK packet else IP header is not touched.
+<b>Host B</b> also updates its entry of <b>Host A</b> in the <b>ECN capabilities table</b>, using the info about the ECN capability of <b>Host A</b> in the CON CoAP header.
+- <b>Host A</b> upon receiving the ACK, updates its entry of <b>Host B</b> in the <b>ECN capabilities table</b>, using the info about the ECN capability of <b>Host B</b> in the ACK CoAP header.
+
+The hosts do not set ECN bits in the IP Header for retransmissions even if both the hosts are ECN capable in order to avoid DoS attacks.But the ECN bits of CoAP header are always set to signify the ECN capabilities of the Hosts.
+
