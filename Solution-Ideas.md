@@ -146,7 +146,7 @@ Figure out a the complete steps of communication once ECN is enabled based on th
 
 The <i>CoAP Header</i> is used for communicating the ECN capability of the host and acknowledgement of the congestion (ECN-Echo). The <i>IP Header</i> is used for congestion notifications as suggested  in `RFC 3168`.
 
-Here we assume that we have two bits at the <b>CoAP Header<\b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be
+Here we assume that we have two bits at the <b>CoAP Header</b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be
 ```
 +-----+-----+
 | ECN FIELD |
@@ -157,6 +157,12 @@ Here we assume that we have two bits at the <b>CoAP Header<\b> dedicated for ECN
   1     1         ECN Capable and Congestion
 ```
  
-Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer there is risk of corruption of ECN bits in middle-ware devices. 
+Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer, there is risk of corruption of ECN bits in middle-ware devices. 
 
-The steps of communication are as follows:
+The steps of communication are as follows (here we assume that `HOST A` is the client and `HOST B` is the server):
+- <b>When `HOST A` is not ECN capable:</b>
+    - It sets the `ECN` field at the CoAP header to `00` and sets the `ECN` field at the IP header to `00`.
+
+- <b>When `HOST B` is not ECN capable:</b>
+    - It ignores any ECN notifications from the IP layer.
+    - It responds to `HOST A` by setting `ECN` field at the CoAP header to `00` and setting the `ECN` field at the IP header to `00`.
