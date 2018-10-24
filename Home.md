@@ -28,4 +28,4 @@ This project aims to use principles of ECN along with CoAP by manipulating UDP. 
 
 <h3> Week 3: October 15 to October 21 </h3>
 
-- [ ] Come up with a way to incorporate ECN with CoAP.
+- [x] Come up with a way to incorporate ECN with CoAP.
