@@ -11,3 +11,6 @@ The source code for the uIP TCP/IP stack is present in the file: [uip.h](https:/
 **uIP** (also called as micro IP) is an open source implementation of the TCP/IP network protocol stack intended for use with tiny 8-bit and 16-bit micro-controllers. As Contiki is mainly used in IoT environment, it uses uIP by default. uIP is fully compliant with the RFCs that define TCP, UDP and IP (It also implements the mandatory maintenance protocol ICMP).
 
 The IP header is located in line 1706 in the uip.h file.
+![IP header](https://github.com/hlpr98/ECN-with-CoAP/tree/master/Images/Contiki)  
+The IP header data structure has the following components:  
+* 
