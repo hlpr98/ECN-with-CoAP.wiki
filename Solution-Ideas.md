@@ -121,3 +121,42 @@ The above mentioned steps for communication is for a <i>Peer-to-Peer</i> archite
 - How and when to set the CWR flag?
 - How to communicate and use the CWR flag?
 - How to set and communicate the ECN-Echo (ECE)?
+
+## Date : October 22
+
+### TODO : 
+
+Figure out way to let each end point know that the other end point in ECN capable or not
+
+### Solution : 
+
+The previously discussed idea involves the usage of a separate data-structure called <b>ECN capabilities table</b>, which would turn out to be memory intensive and won't be a scalable solution as the networks size increases. 
+
+Hence we think of not using the <b>ECN capabilities table</b> at all. The idea is as follows:
+- If a host is <b>ECN capable</b> then it <b>always</b> marks the packets originating from it to indicate that they are part of an ECN capable communication, irrespective of the ECN capabilities of the other end-point.
+- If a host is <b>not ECN capable</b> it never marks its packets, hence they would not be part of ECN capable communication.
+
+The motive behind such bold marking is to help the IOT traffic to compete with the real Internet packets at congested  situations, i.e in order to have IOT packets not dropped while competing with the internet traffic.
+
+### TODO :
+
+Figure out a the complete steps of communication once ECN is enabled based on the above discussed ECN mechanism.
+
+### Solution :
+
+The <i>CoAP Header</i> is used for communicating the ECN capability of the host and acknowledgement of the congestion (ECN-Echo). The <i>IP Header</i> is used for congestion notifications as suggested  in `RFC 3168`.
+
+Here we assume that we have two bits at the <b>CoAP Header<\b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be
+```
++-----+-----+
+| ECN FIELD |
++-----+-----+
+  ECT   CE        
+  0     0         Not-ECN capable   
+  1     0         ECN Capable and No Congestion         
+  1     1         ECN Capable and Congestion
+```
+ 
+Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer there is risk of corruption of ECN bits in middle-ware devices. 
+
+The steps of communication are as follows:
