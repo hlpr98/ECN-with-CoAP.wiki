@@ -180,11 +180,11 @@ Detailed explanation of different communication scenarios:
     - It ignores any ECN notifications from the IP layer.
     - It responds(with either an `ACK` or a `response message`) to `HOST B` by setting `ECN` field at the CoAP header to `00` and setting the `ECN` field at the IP header to `00`.
 
-<b>When `HOST A` is ECN capable and no congestion notification was received:</b>
+- <b>When `HOST A` is ECN capable and no congestion notification was received:</b>
     - It sets the `ECT` bit at the CoAP header to `1`(signifying that it is ECN capable) and sets `CE` bit at the CoAP header to `0` on its response packets to `HOST B`.
     - For the very next `ACK` packet to `HOST B`, the `ECN` bits at IP header are set to `00` and the `ECN` bits at the CoAP header are set to `10`.
 
-<b>When `HOST A` is ECN capable and a congestion notification was received:</b>
+- <b>When `HOST A` is ECN capable and a congestion notification was received:</b>
     - It sets `ECN` bits in the IP header to `10` on its response packet to `HOST B`.
     - Here it is important to note that, the congestion notification can be received only from the IP layer.
     - It sets the `ECT` bit at the CoAP header to `1` and `CE` bit at the CoAP header to `1` on its very next response packet to `HOST B`. It sets `CE` iff there was a notification from IP on the previous packet of `HOST B`.
