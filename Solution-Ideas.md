@@ -157,7 +157,7 @@ Here we assume that we have two bits at the <b>CoAP Header</b> dedicated for ECN
   1     1         ECN Capable and Congestion
 ```
  
-Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer, there is risk of corruption of ECN bits in middle-ware devices. 
+Here we note that we <b> do not require</b> the `01` codepoint unlike the ECN at IP because, at CoAP layer, there is a risk of corruption of ECN bits in middle-ware devices. 
 
 The steps of communication are as follows (here we assume that `HOST A` is the client and `HOST B` is the server):
 - <b>When `HOST A` is not ECN capable:</b>
@@ -166,3 +166,14 @@ The steps of communication are as follows (here we assume that `HOST A` is the c
 - <b>When `HOST B` is not ECN capable:</b>
     - It ignores any ECN notifications from the IP layer.
     - It responds to `HOST A` by setting `ECN` field at the CoAP header to `00` and setting the `ECN` field at the IP header to `00`.
+  
+- <b>When `HOST A` is ECN capable:</b>
+    - It sets the `ECN` field at the CoAP header to `10` and sets the `ECN` field at the IP header to `10`.
+
+- <b>When `HOST B` is ECN capable:</b>
+    - It looks into the `ECN` field of the IP header.
+    - If the `ECN` field in the IP header of the received packet is `00`, it responds to `HOST A` by setting `ECN` field at the CoAP header to `10` and setting the `ECN` field at the IP header to `00`.
+    - If the `ECN` field in the IP header of the received packet is `10`, it responds to `HOST A` by setting `ECN` field at the CoAP header to `10` and setting the `ECN` field at the IP header to `10`.
+    - If the `ECN` field in the IP header of the received packet is `11`, it responds to `HOST A` by setting `ECN` field at the CoAP header to `11` and setting the `ECN` field at the IP header to `11`.
+
+<b> DOUBT: </b> We need to notice that here we aren't concerned about the ECN compatbility of the other end-point. So isn't keeping 2 bits both in IP layer and the CoAP layer necessary? Why can't we just have 1 bit at the CoAP layer (to say whether the sender is ECN capable or not) and 1 bit at the IP layer (for Congestion Experience field)?
