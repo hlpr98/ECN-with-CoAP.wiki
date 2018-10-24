@@ -157,7 +157,7 @@ Here we assume that we have two bits at the <b>CoAP Header</b> dedicated for ECN
   1     1         ECN Capable and Congestion
 ```
  
-Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer, there is risk of corruption of ECN bits in middle-ware devices. 
+Here we note that, we <b> do not require</b> the `01` codepoint unlike the ECN at IP because at CoAP layer, there is no risk of corruption of ECN bits in middle-ware devices. 
 
 The steps of communication are as follows (here we assume that `HOST A` and `HOST B` are the two end-points):
 
@@ -166,10 +166,10 @@ The steps of communication are as follows (here we assume that `HOST A` and `HOS
     - It ignores any ECN notifications from the IP layer.
 
 - <b>When a `HOST` is ECN capable:</b>
-    - It sets the `ECN` field at the IP header to `10`(ECT-0) on all its response packets(i.e except the `ACK`).
-    - It sets the `ECT` bit at the CoAP header to `1`(signifying that it is ECN capable) and sets `CE` bit at the CoAP header to `0` on the initial packet(i.e when it has no congestion notification about the particular path).
+    - It sets the `ECN` field at the IP header to `10`(ECT-0) on all its response packets(except the `ACK`).
+    - It sets the `ECT` bit at the CoAP header to `1`(signifying that it is ECN capable) and sets `CE` bit at the CoAP header to `0` on the initial packet(i.e when it has received no congestion notification about the particular path).
     - If it knows that there is congestion in the path, then it sets the `CE` bit at the CoAP header to `1`. It sets `CE` iff there was a notification from IP on the previous packet of the `other HOST`.
-    - For `ACK` packets, the `ECN` bits at IP header are set to `00` and the `ECN` bits at the CoAP header are set as discussed above.
+    - For the very next `ACK` packet, the `ECN` bits at IP header are set to `00` and the `ECN` bits at the CoAP header are set as discussed above.
     - For retransmissions, the `ECN` bits at IP header are set to `00`(as per `RFC 3168`).
     - It ignores any notifications from the IP for packets with a different sequence number than what is required (i.e for the duplicate packets).
 
@@ -181,6 +181,7 @@ Detailed explanation of different communication scenarios:
     - It responds(with either an `ACK` or a `response message`) to `HOST B` by setting `ECN` field at the CoAP header to `00` and setting the `ECN` field at the IP header to `00`.
 
 - <b>When `HOST A` is ECN capable and no congestion notification was received:</b>
+    - It sets the `ECN` field at the IP header to `10`(ECT-0) on its response packets(except the `ACK`).
     - It sets the `ECT` bit at the CoAP header to `1`(signifying that it is ECN capable) and sets `CE` bit at the CoAP header to `0` on its response packets to `HOST B`.
     - For the very next `ACK` packet to `HOST B`, the `ECN` bits at IP header are set to `00` and the `ECN` bits at the CoAP header are set to `10`.
 
