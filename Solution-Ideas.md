@@ -194,8 +194,8 @@ For `HOST B` too, the communication steps are exactly similar.
 
 Important details to note:
 
-    - At a `HOST` capable of ECN, for the <b>retransmissions</b>, the `ECN` bits at IP header <b>must be</b> to `00`(as per `RFC 3168`). This is done in order to prevent attacks that use sequence number spoofing, which would be a major problem at some nodes, if they do honor the IP's ECN notification for undesired-sequence-number packets.
-    - At a `HOST` capable of ECN, the CoAP layer <b>must ignore</b> the ECN bits of CoAP header for packets with undesired-sequence-numbers. This is just a secondary protection mechanism, since `RFC 7252` already mandates that duplicate message must be processed exactly once.
-    - The `HOST` <b>should ignore</b> any notifications from the IP, for packets with a different sequence number than what is required or desired (i.e for the duplicate packets).
+- At a `HOST` capable of ECN, for the <b>retransmissions</b>, the `ECN` bits at IP header <b>must be</b> to `00`(as per `RFC 3168`). This is done in order to prevent attacks that use sequence number spoofing, which would be a major problem at some nodes, if they do honor the IP's ECN notification for undesired-sequence-number packets.
+- At a `HOST` capable of ECN, the CoAP layer <b>must ignore</b> the ECN bits of CoAP header for packets with undesired-sequence-numbers. This is just a secondary protection mechanism, since `RFC 7252` already mandates that duplicate message must be processed exactly once.
+- The `HOST` <b>should ignore</b> any notifications from the IP, for packets with a different sequence number than what is required or desired (i.e for the duplicate packets).
 
 
