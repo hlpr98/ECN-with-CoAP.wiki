@@ -239,32 +239,33 @@ Provide a clear description of the steps of communication once ECN is enabled ba
 ### Solution :
 The `TOKEN` field in the CoAP Header is going to used for communicating the acknowledgement of the congestion (ECN-Echo). The IP Header is used for congestion notifications as suggested in `RFC 3168`.
 
-Here assume the presence of an <b>virtual bit</b> in the </b>CoaP Header</b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be:
+Here assume the presence of a <b>virtual bit</b> in the </b>CoAP Header</b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be:
 
 ```
 +-----+-----+-------+
 | ECN VIRTUAL FIELD |
 +-----+-----+-------+
-       CN        
+        CN        
         0      No Congestion experienced        
         1      Congestion experienced
 ```
 
-Here it is important to note that, in the following discussion, 
-- the expression "<b>CN bit is 1</b>" would mean that the `TOKEN` is the 1's compliment of that of the `REQUEST MESSAGE`; and 
-- the expression "<b>CN bit is 0</b>" would mean that the `TOKEN` is same as that of the `REQUEST MESSAGE`.
-
-<b>The steps of communication are as follows (here we assume that `HOST A` and `HOST B` are the two end-points and that `HOST A` is the requester and `HOST B` is the responder):</b>
+<b>Note:</b>
 
 In the following discussion, 
 - `REQUEST MESSAGES` is used to signify requests and declarative message.
 - `RESPONSE MESSAGES` is used to signify responses, ACK and reset messages.
+- the expression "<b>CN bit is 1</b>" would mean that the `TOKEN` in the `RESPONSE MESSAGE` is the 1's compliment of that of the `REQUEST MESSAGE`; and 
+- the expression "<b>CN bit is 0</b>" would mean that the `TOKEN` in the `RESPONSE MESSAGE` is same as that of the `REQUEST MESSAGE`.
+- if the expression "<b>CN bit is 0</b>" is used in the context of `REQUEST MESSAGE`, it means that a new `TOKEN`, satisfying the conditions discussed above, is set for the message.
 
--<b>When `HOST` is not ECN capable:
+<b>The steps of communication are as follows (here we assume that `HOST A` and `HOST B` are the two end-points and that `HOST A` is the requester and `HOST B` is the responder):</b>
+
+- <b>When `HOST` is not ECN capable:</b>
     - It sets the `CN` field at the CoAP header to `0` and sets the `ECN` field at the IP header to `00` on all its messages.
     - It ignores any congestion notifications from the IP layer.
 
--<b>When `HOST` is ECN capable:
+- <b>When `HOST` is ECN capable:</b>
     - It sets `ECN` field in the IP Header to `10` (ECT-0) on all its messages, except the `ACK` response message. for `ACK` messages, `ECN` field at the IP Header is `00` (`RFC 3168`).
     - It sets `CN` field in CoAP header to `0` on all its `REQUEST MESSAGES` (this happens in case `HOST A`).
     - It sets `CN` field in CoAP header to `1` on its `RESPONSE MESSAGES` (this happens in case `HOST B`), iff it received a  congestion notification for the message it is responding to.
@@ -277,13 +278,19 @@ Detailed description of different communication scenarios when <b>`HOST A` is EC
     - `HOST B` receives a congestion notification from the IP layer.
     - `HOST B` sets <b>CN = 1</b> (in CoAP header) in the `RESPONSE MESSAGE`.
 
+![A pictorial representation of scenario 1](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Images/ECN-with-CoAP/version2/Case1.png)
+
 - <b>Scenario 2:</b> `HOST A` and `HOST B` are ECN capable and there was no congestion experienced by the `REQUEST MESSAGE` sent by `HOST A`:
     - `HOST B` receives no congestion notification from the IP layer.
     - `HOST B` sets <b>CN = 0</b> (in CoAP header) in the `RESPONSE MESSAGE`.
 
+![A pictorial representation of scenario 2](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Images/ECN-with-CoAP/version2/Case2.png)
+
 - <b>Scenario 3:</b> `HOST A` is ECN capable and `HOST B` is not ECN capable and there congestion experienced by the `REQUEST MESSAGE` sent by `HOST B`:
     - `HOST B` receives a congestion notification from the IP layer, but <b>does not understand</b> what the notification means.
     - `HOST B` sets <b>CN = 0</b> (in CoAP header) in the `RESPONSE MESSAGE`.
+
+![A pictorial representation of scenario 3](https://github.com/hlpr98/ECN-with-CoAP/blob/master/Images/ECN-with-CoAP/version2/Case3.png)
 
 <b>Important details and subtleties to note:</b>
 
