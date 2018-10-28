@@ -230,6 +230,6 @@ Since we have concluded that, we require only 1 bit of information, we will be s
 - `RFC 7252` says that `TOKEN` is used to distinguish between the responses of the <b>concurrent requests</b> (which were destined to the same host).
 - It also mandates that, the `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match `TOKEN` of any other message already in the channel which is <b>destined to the same host</b>.
 - Since we use the `TOKEN` value and its 1's complement value in the response, a ECN capable `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match either the `TOKEN` or the 1's complement of any other message already in the channel which is <b>destined to the same host</b>.
-- This implies that <b>the number of concurrent messages in one RTT reduce by half</b>.
-- Since the `TOKEN` field is 8 bytes long, and since it is highly improbable that there would be 2^64 current messaged to the same host in one RTT, we think that our mechanism is a fairly good one. Moreover, 2^63 (the resulting, max number of concurrent requests) is still an extremely huge number.
+- This implies that <b>the maximum number of concurrent messages, in one RTT, reduces by half</b>.
+- Since the `TOKEN` field is 8 bytes long, and since it is highly improbable that there would be 2^64 current messages to the same host in one RTT, we think that our mechanism is a fairly good one. Moreover, 2^63 (the resulting, max number of concurrent requests) is still an extremely huge number.
 
