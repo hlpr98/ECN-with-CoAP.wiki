@@ -199,4 +199,35 @@ For `HOST B` too, the communication steps are exactly similar.
 - At a `HOST` capable of ECN, the CoAP layer <b>must ignore</b> the ECN bits of CoAP header for packets with undesired-sequence-numbers. This is just a secondary protection mechanism, since `RFC 7252` already mandates that duplicate message must be processed exactly once.
 - The `HOST` <b>should ignore</b> any notifications from the IP, for packets with a different sequence number than what is required or desired (i.e for the duplicate packets).
 
+## Date : October 27
 
+###  TODO :
+Figure out a way to accommodate ECN notification bits in CoAP header.
+
+### Solution :
+The previous discussed idea of incorporating the ECN bits in the `CODE` field of the CoAP header would not work in the case to response messages because the response message itself would have a `CODE` and there can only be one `CODE` value sent at a time.
+
+We have come to a conclusion that <b>only 1 bit (specifically the `CN` bit)</b> of information at the CoAP header is sufficient to send the congestion notification. This is because, an end-point does not need to know the ECN capabilities of the other end-point, since it marks all the packets ECN capable irrespective of the capabilities of the other end-point.
+
+Since we have concluded that, we require only 1 bit of information, we will be sending this one bit in the `TOKEN` field in the following way:
+- We plan on using the `TOKEN` field for carrying the `CN` bit's information.
+- Case 1: If the `CN` bit is set (i.e. CN = 1), we will be responding with a `TOKEN` which is the <b>1's complement</b> of that received in the request message.
+- Case 2: If the `CN` bit is not set (i.e. CN = 0), we will be responding with a `TOKEN` which is <b>exactly the same</b> as that received in the request message.
+
+<b>Why should this work?</b>
+- `RFC 7252` mandates that every message must have a `TOKEN` value. Hence we can be sure to receive the `CN` information.
+- If the `RESPONDING HOST` is not ECN capable, then he would respond with the same `TOKEN` as that in the request message. The `REQUESTING HOST` would interpret it as <i>no congestion experienced (CN=0)</i>, which is exactly what we intended.
+- If the `RESPONDING HOST` is ECN capable and there was congestion notification from IP, then he would respond with the a `TOKEN` that is <b>1's complement</b> of that in the request message. The `REQUESTING HOST` would interpret it as <i>congestion experienced (CN=1)</i>, which is exactly what we intended.
+- Hence, if the `REQUESTING HOST` receives a response with the same `TOKEN` as that in its request message, it would imply that, either the `RESPONDING HOST` is ECN not capable or that there was no congestion experienced.
+
+<b>How would this effect the current CoAP mechanisms?</b>
+- This mechanism will not affect the current message send-receive mechanisms in any way. The current mechanism requires the response message to have the same `TOKEN` as the request, but our new mechanism would want the response message `TOKEN` to be either the same or the 1's compliment of that in the request message.
+- Assume that a <b>ECN not capable</b> host (`REQUESTING HOST`) is communicating with a <b>ECN capable</b> host (`RESPONDING HOST`) and there was congestion in the channel. Here even though the `RESPONDING HOST` is ECN capable, it won't complement the `TOKEN` bits because it will never get congestion notification from IP since the `REQUESTING HOST` would have marked the packet ECN incapable (i.t ECT=0 and CE=0 at the IP header). Hence `REQUESTING HOST` will receive a response just like before (`TOKEN` is the same as request).
+- `RFC 7252` says that `TOKEN` is used as a protection against spoofing. Our mechanism is at least as safe as that in the RFC, since there is no indication at the CoAP header that tells that the packet is ECN capable transmission or not, implying that, any host who looks at this packet sees the `TOKEN` field just as a random string of bits just like before. Only the end-point host understand the meaning of the `TOKEN` field and no one else does.
+
+<b>What are the disadvantage?</b>
+- `RFC 7252` says that `TOKEN` is used to distinguish between the responses of the <b>concurrent requests</b>.
+- It also mandates that, the `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match `TOKEN` of any other message already in the channel which is <b>destined to the same host</b>.
+- Since we use the `TOKEN` value and its 1's complement value in the response, a ECN capable `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match either the `TOKEN` or the 1's complement of any other message already in the channel which is <b>destined to the same host</b>.
+- This implies that <b>the number of concurrent messages in one RTT reduce by half</b>.
+- Since the `TOKEN` field is 8 bytes long, and since it is highly improbable that there would be 2^64 current messaged to the same host in one RTT, we think that our mechanism is a fairly good one. Moreover, 2^63 (the resulting, max number of concurrent requests) is still an extremely huge number.
