@@ -233,3 +233,60 @@ Since we have concluded that, we require only 1 bit of information, we will be s
 - This implies that <b>the maximum number of concurrent messages, in one RTT, reduces by half</b>.
 - Since the `TOKEN` field is 8 bytes long, and since it is highly improbable that there would be 2^64 current messages to the same host in one RTT, we think that our mechanism is a fairly good one. Moreover, 2^63 (the resulting, max number of concurrent requests) is still an extremely huge number.
 
+### TODO :
+Provide a clear description of the steps of communication once ECN is enabled based on the above discussed ECN mechanism.
+
+### Solution :
+The `TOKEN` field in the CoAP Header is going to used for communicating the acknowledgement of the congestion (ECN-Echo). The IP Header is used for congestion notifications as suggested in `RFC 3168`.
+
+Here assume the presence of an <b>virtual bit</b> in the </b>CoaP Header</b> dedicated for ECN. Thus different ECN codepoints at the CoAP header would be:
+
+```
++-----+-----+-------+
+| ECN VIRTUAL FIELD |
++-----+-----+-------+
+       CN        
+        0      No Congestion experienced        
+        1      Congestion experienced
+```
+
+Here it is important to note that, in the following discussion, 
+- the expression "<b>CN bit is 1</b>" would mean that the `TOKEN` is the 1's compliment of that of the `REQUEST MESSAGE`; and 
+- the expression "<b>CN bit is 0</b>" would mean that the `TOKEN` is same as that of the `REQUEST MESSAGE`.
+
+<b>The steps of communication are as follows (here we assume that `HOST A` and `HOST B` are the two end-points and that `HOST A` is the requester and `HOST B` is the responder):</b>
+
+In the following discussion, 
+- `REQUEST MESSAGES` is used to signify requests and declarative message.
+- `RESPONSE MESSAGES` is used to signify responses, ACK and reset messages.
+
+-<b>When `HOST` is not ECN capable:
+    - It sets the `CN` field at the CoAP header to `0` and sets the `ECN` field at the IP header to `00` on all its messages.
+    - It ignores any congestion notifications from the IP layer.
+
+-<b>When `HOST` is ECN capable:
+    - It sets `ECN` field in the IP Header to `10` (ECT-0) on all its messages, except the `ACK` response message. for `ACK` messages, `ECN` field at the IP Header is `00` (`RFC 3168`).
+    - It sets `CN` field in CoAP header to `0` on all its `REQUEST MESSAGES` (this happens in case `HOST A`).
+    - It sets `CN` field in CoAP header to `1` on its `RESPONSE MESSAGES` (this happens in case `HOST B`), iff it received a  congestion notification for the message it is responding to.
+    - For retransmissions, the `ECN` bits at IP header are set to `00`(as per `RFC 3168`).
+    - It ignores any notifications from the IP for packets with a different sequence number than what is required (i.e for the duplicate packets).
+
+Detailed description of different communication scenarios when <b>`HOST A` is ECN capable</b>.
+
+- <b>Scenario 1:</b> `HOST A` and `HOST B` are ECN capable and there was congestion experienced by the `REQUEST MESSAGE` sent by `HOST A`:
+    - `HOST B` receives a congestion notification from the IP layer.
+    - `HOST B` sets <b>CN = 1</b> (in CoAP header) in the `RESPONSE MESSAGE`.
+
+- <b>Scenario 2:</b> `HOST A` and `HOST B` are ECN capable and there was no congestion experienced by the `REQUEST MESSAGE` sent by `HOST A`:
+    - `HOST B` receives no congestion notification from the IP layer.
+    - `HOST B` sets <b>CN = 0</b> (in CoAP header) in the `RESPONSE MESSAGE`.
+
+- <b>Scenario 3:</b> `HOST A` is ECN capable and `HOST B` is not ECN capable and there congestion experienced by the `REQUEST MESSAGE` sent by `HOST B`:
+    - `HOST B` receives a congestion notification from the IP layer, but <b>does not understand</b> what the notification means.
+    - `HOST B` sets <b>CN = 0</b> (in CoAP header) in the `RESPONSE MESSAGE`.
+
+<b>Important details and subtleties to note:</b>
+
+- At a `HOST` capable of ECN, for the <b>retransmissions</b>, the `ECN` bits at IP header <b>must be</b> set to `00`(as per `RFC 3168`). This is done in order to prevent attacks that use sequence number spoofing, which would be a major problem at some nodes, if they do honour the IP's ECN notification for undesired-sequence-number packets.
+- At a `HOST` capable of ECN, the CoAP layer <b>must ignore</b> the ECN bits of CoAP header for packets with undesired-sequence-numbers. This is just a secondary protection mechanism, since `RFC 7252` already mandates that duplicate message must be processed exactly once.
+- The `HOST` <b>should ignore</b> any notifications from the IP, for packets with a different sequence number than what is required or desired (i.e for the duplicate packets).
