@@ -205,7 +205,7 @@ For `HOST B` too, the communication steps are exactly similar.
 Figure out a way to accommodate ECN notification bits in CoAP header.
 
 ### Solution :
-The previous discussed idea of incorporating the ECN bits in the `CODE` field of the CoAP header would not work in the case to response messages because the response message itself would have a `CODE` and there can only be one `CODE` value sent at a time.
+The previous discussed idea of incorporating the ECN bits in the `CODE` field of the CoAP header would not work in the case of "separate response" messages because the response message itself would have a `CODE` and there can only be one `CODE` value sent at a time.
 
 We have come to a conclusion that <b>only 1 bit (specifically the `CN` bit)</b> of information at the CoAP header is sufficient to send the congestion notification. This is because, an end-point does not need to know the ECN capabilities of the other end-point, since it marks all the packets ECN capable irrespective of the capabilities of the other end-point.
 
