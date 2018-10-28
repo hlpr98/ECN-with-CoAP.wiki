@@ -212,8 +212,8 @@ We have come to a conclusion that <b>only 1 bit (specifically the `CN` bit)</b> 
 Since we have concluded that, we require only 1 bit of information, we will be sending this one bit in the `TOKEN` field in the following way:
 - We plan on using the `TOKEN` field for carrying the `CN` bit's information.
 - The current mechanism requires the response message to have the same `TOKEN` as the request, but our new mechanism would want the response message `TOKEN` to be either the same or the 1's compliment of that in the request message.
-- Case 1: If the `CN` bit is set (i.e. CN = 1), we will be responding with a `TOKEN` which is the <b>1's complement</b> of that received in the request message.
-- Case 2: If the `CN` bit is not set (i.e. CN = 0), we will be responding with a `TOKEN` which is <b>exactly the same</b> as that received in the request message.
+- Case 1: If the `CN` bit need to be set (i.e. CN = 1), we will be responding with a `TOKEN` which is the <b>1's complement</b> of that received in the request message.
+- Case 2: If the `CN` bit needs to be not set (i.e. CN = 0), we will be responding with a `TOKEN` which is <b>exactly the same</b> as that received in the request message.
 
 <b>Why should this work?</b>
 - `RFC 7252` mandates that every message must have a `TOKEN` value. Hence we can be sure to receive the `CN` information.
