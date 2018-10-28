@@ -211,6 +211,7 @@ We have come to a conclusion that <b>only 1 bit (specifically the `CN` bit)</b> 
 
 Since we have concluded that, we require only 1 bit of information, we will be sending this one bit in the `TOKEN` field in the following way:
 - We plan on using the `TOKEN` field for carrying the `CN` bit's information.
+- The current mechanism requires the response message to have the same `TOKEN` as the request, but our new mechanism would want the response message `TOKEN` to be either the same or the 1's compliment of that in the request message.
 - Case 1: If the `CN` bit is set (i.e. CN = 1), we will be responding with a `TOKEN` which is the <b>1's complement</b> of that received in the request message.
 - Case 2: If the `CN` bit is not set (i.e. CN = 0), we will be responding with a `TOKEN` which is <b>exactly the same</b> as that received in the request message.
 
@@ -226,7 +227,7 @@ Since we have concluded that, we require only 1 bit of information, we will be s
 - `RFC 7252` says that `TOKEN` is used as a protection against spoofing. Our mechanism is at least as safe as that in the RFC, since there is no indication at the CoAP header that tells that the packet is ECN capable transmission or not, implying that, any host who looks at this packet sees the `TOKEN` field just as a random string of bits just like before. Only the end-point host understand the meaning of the `TOKEN` field and no one else does.
 
 <b>What are the disadvantage?</b>
-- `RFC 7252` says that `TOKEN` is used to distinguish between the responses of the <b>concurrent requests</b>.
+- `RFC 7252` says that `TOKEN` is used to distinguish between the responses of the <b>concurrent requests</b> (which were destined to the same host).
 - It also mandates that, the `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match `TOKEN` of any other message already in the channel which is <b>destined to the same host</b>.
 - Since we use the `TOKEN` value and its 1's complement value in the response, a ECN capable `REQUESTING HOST` must generate `TOKEN` in such a that, it does not match either the `TOKEN` or the 1's complement of any other message already in the channel which is <b>destined to the same host</b>.
 - This implies that <b>the number of concurrent messages in one RTT reduce by half</b>.
